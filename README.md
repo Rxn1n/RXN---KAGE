@@ -12,7 +12,7 @@ genera rutinas y combos nuevos y te hace ascender de rango a base de constancia.
 ![PWA](https://img.shields.io/badge/PWA-instalable-F26B1D?style=for-the-badge)
 ![Offline](https://img.shields.io/badge/funciona-sin_internet-2A9D8F?style=for-the-badge)
 ![Sin dependencias](https://img.shields.io/badge/dependencias-0-1F2A44?style=for-the-badge)
-![Versión](https://img.shields.io/badge/versión-2.1.0-7C5CF0?style=for-the-badge)
+![Versión](https://img.shields.io/badge/versión-2.2.0-7C5CF0?style=for-the-badge)
 
 **[▶ Abrir la app](https://rxn1n.github.io/RXN---KAGE/)**
 
@@ -102,14 +102,15 @@ Elige quién te acompaña:
 
 | | Personalidad | Cómo habla |
 |:--:|:--|:--|
+| ⚔️ | **Guerrero** | Voz grave y seca. Pocas palabras, todas pesan. *(predeterminada)* |
 | 🧘 | **Sensei** | Firme y sabio. Calma que exige. |
 | 🔥 | **Hermano de batalla** | Eufórico, te grita como tu mejor compañero de gym. |
 | 😈 | **Rival** | Te provoca y te reta a demostrar lo que vales. |
 
 - Más de 200 frases según el momento (inicio, cada asalto, mitad, 30 s, 10 s, ráfaga, descanso, final) que **no se repiten** hasta agotar la lista.
-- La **entonación y la velocidad suben** cuando el asalto se pone duro, y te llama por **tu apodo**.
+- Elige siempre una **voz masculina** del celular y la pone **grave**; cuando el asalto se pone duro sube la intensidad, no el tono. Te llama por **tu apodo**.
 - **Tambores taiko** al empezar cada asalto y un redoble en los últimos 10 s.
-- **🎙 Graba tus propias frases** (o las de un amigo): en ese momento suena tu grabación en vez de la voz del celular.
+- **🎙 Voz humana**: graba tus frases (o las de un amigo) o **importa un pack de audios** generado con IA. El efecto **⚔️ Guerrero** baja el tono sin cambiar la duración, da cuerpo y añade eco de dojo. Hay un **guion** listo para grabar.
 
 ### 🫀 Cardio para quemar extra
 Para cuando no puedes salir a correr, o para rematar después de una misión:
