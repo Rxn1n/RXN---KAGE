@@ -102,13 +102,14 @@ Elige quién te acompaña:
 
 | | Personalidad | Cómo habla |
 |:--:|:--|:--|
-| ⚔️ | **Guerrero** | Voz grave y seca. Pocas palabras, todas pesan. *(predeterminada)* |
+| 🎙️ | **Neutral** | Voz normal del celular, clara y directa. *(predeterminada)* |
+| ⚔️ | **Guerrero** | Voz grave y seca. Pocas palabras, todas pesan. |
 | 🧘 | **Sensei** | Firme y sabio. Calma que exige. |
 | 🔥 | **Hermano de batalla** | Eufórico, te grita como tu mejor compañero de gym. |
 | 😈 | **Rival** | Te provoca y te reta a demostrar lo que vales. |
 
 - Más de 200 frases según el momento (inicio, cada asalto, mitad, 30 s, 10 s, ráfaga, descanso, final) que **no se repiten** hasta agotar la lista.
-- Elige siempre una **voz masculina** del celular y la pone **grave**; cuando el asalto se pone duro sube la intensidad, no el tono. Te llama por **tu apodo**.
+- Usa la voz **Jorge** si el navegador la ofrece; si no, la voz del sistema. Te llama por **tu apodo**.
 - **Tambores taiko** al empezar cada asalto y un redoble en los últimos 10 s.
 - **🎙 Voz humana**: graba tus frases (o las de un amigo) o **importa un pack de audios** generado con IA. El efecto **⚔️ Guerrero** baja el tono sin cambiar la duración, da cuerpo y añade eco de dojo. Hay un **guion** listo para grabar.
 

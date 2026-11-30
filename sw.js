@@ -1,7 +1,7 @@
 /* Service worker de RXN KAGE: guarda la app en el celular para que funcione sin internet.
    Cuando subas una versión nueva, cambia el número de CACHE (ej. rxnkage-1.1.1)
    y la app mostrará el aviso «Hay una versión nueva». */
-const CACHE = 'rxnkage-2.2.2';
+const CACHE = 'rxnkage-2.2.3';
 const ARCHIVOS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
