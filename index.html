@@ -694,7 +694,7 @@ const Fig = (() => {
   const MUS_FOCO = { brazos: 'biceps,triceps,deltoide', torso: 'abdomen,oblicuos', piernas: 'cuadriceps' };
   function musculos(k, sp) {
     let txt = MUS[k];
-    if (!txt && k && k.startsWith('combo:')) txt = /PD|PI|LD|LI|TE|RD|RI/i.test(k) ? 'oblicuos,gluteos,cuadriceps|abdomen,deltoide' : 'deltoide,oblicuos|triceps,pecho,cuadriceps';
+    if (!txt && k && (k.startsWith('combo:') || k.startsWith('sombra:'))) txt = /PD|PI|LD|LI|TE|RD|RI/i.test(k) ? 'oblicuos,gluteos,cuadriceps|abdomen,deltoide' : 'deltoide,oblicuos|triceps,pecho,cuadriceps';
     if (!txt && sp && sp.mus) txt = sp.mus;
     if (!txt && sp && sp.foco) txt = sp.foco.map(x => MUS_FOCO[x] || '').filter(Boolean).join(',');
     const [a = '', b = ''] = String(txt || '').split('|');
@@ -899,6 +899,12 @@ const Fig = (() => {
       if (d === 'S') return guardia({ c: [66, 62], t: 74, h: -12 });
       if (d === 'R') return guardia({ c: [62, 68], t: 70, h: -10, pn: [52, 99], pf: [78, 99] });
       if (d === 'P') return guardia({ c: [60, 61], t: 88, pn: [46, 99] });
+      if (d === 'B') return guardia({ c: [65, 62], t: 84, mn: [73, 25], mf: [76, 23], e: [-1, -1] });
+      if (d === 'PA') return guardia({ c: [64, 61], t: 86, mn: [88, 31] });
+      if (d === 'CH') return guardia({ c: [63, 59], t: 92, pf: [85, 82] });
+      if (d === 'VA') return guardia({ c: [64, 60], t: 90, mn: [90, 40], mf: [95, 37], e: [-1, -1] });
+      if (d === 'PL') return X(guardia({ t: 79, c: [67, 61], mn: [108, 27] }), { fo: 1, g: 'n', tg: 'recto' });
+      if (d === 'SA') return guardia({ c: [52, 61], t: 92, pn: [40, 99], pf: [64, 99] });
       return guardia();
     }
     const n = +m[1], cuerpo = !!m[2], dy = cuerpo ? 16 : 0, ex = cuerpo ? { c: [65, 65], t: 78 } : {};
@@ -975,7 +981,7 @@ const Fig = (() => {
   const cache = {};
   function spec(k) {
     if (!k) return null;
-    const sp = k.startsWith('combo:') ? (cache[k] || (cache[k] = combo(k.slice(6)))) : LIB[k] || null;
+    const sp = k.startsWith('combo:') ? (cache[k] || (cache[k] = combo(k.slice(6)))) : k.startsWith('sombra:') ? (cache[k] || (cache[k] = Object.assign(combo(k.slice(7)), { p: {} }))) : LIB[k] || null;
     if (sp && !sp._mz) sp._mz = mzMapa(musculos(k, sp));
     return sp;
   }
@@ -1051,7 +1057,7 @@ const Fig = (() => {
    Se puede editar dentro de la app: Ajustes → Editar plan.
    ========================================================= */
 const PROGRAMA_DEF = {"id":"rxn-kage-v1","nombre":"RXN KAGE: tren superior, core y saco","unidades":{"peso":"kg","tiempo":"s"},"material":{"barra":{"tipo":"puerta","agarres":["prono","supino"],"lastre_max_kg":null,"nota":"Definir el límite de lastre que soporta tu barra"},"mancuernas":{"max_kg":15},"saco":true},"orden_sesion":["calentamiento","fuerza","saco","desahogo","abdomen"],"ciclo":{"semanas":4,"semana_descarga":4,"factor_volumen_descarga":0.55,"tests_fin_ciclo":[{"id":"test_dominadas","nombre":"Máx. dominadas estrictas","medida":"reps"},{"id":"test_flexiones","nombre":"Máx. flexiones","medida":"reps"},{"id":"test_pike","nombre":"Máx. flexiones pike","medida":"reps"},{"id":"test_hollow","nombre":"Hollow hold","medida":"s"},{"id":"test_colgado","nombre":"Colgado activo","medida":"s"},{"id":"test_handstand","nombre":"Handstand en pared","medida":"s"},{"id":"test_lsit","nombre":"L-sit en el suelo","medida":"s"}]},"reglas_progresion":{"rir_objetivo":[1,2],"reps":{"subir_si":"todas las series llegan al máximo del rango con RIR >= 1 en 2 sesiones seguidas","accion":"pasar a variante_siguiente o añadir lastre (+1 a 2,5 kg)","mantener_si":"alguna serie queda por debajo del mínimo del rango","bajar_si":"2 sesiones seguidas por debajo del mínimo: reducir lastre o volver a la variante anterior"},"tiempo":{"subir_si":"todas las series llegan al máximo del rango","accion":"+2 a 5 s por semana o palanca más larga"},"mancuerna_al_tope":"Si el ejercicio ya usa 15 kg, sugerir tempo más lento (3 a 5 s de bajada) o pausa de 1 a 2 s","habilidades":"En handstand y explosivos, parar antes de la fatiga; la progresión es por técnica y tiempo, no por fallo","densidad":"Opcional: mismo trabajo con 10 a 15 s menos de descanso"},"calentamiento":{"duracion_min":10,"items":[{"id":"movilidad_brazos","nombre":"Círculos de brazos y muñecas + rotaciones torácicas","medida":"s","objetivo":120},{"id":"colgado_activo_cal","nombre":"Colgado activo","series":2,"medida":"s","objetivo":20,"requiere_barra":true,"sustituto_lluvia":"retracciones_escapulares_pie"},{"id":"dominadas_escapulares","nombre":"Dominadas escapulares","series":2,"medida":"reps","objetivo":8,"requiere_barra":true,"sustituto_lluvia":"ytw_pie"},{"id":"flexiones_protraccion","nombre":"Flexiones con protracción","series":2,"medida":"reps","objetivo":10},{"id":"serie_aproximacion","nombre":"Serie ligera del primer ejercicio","series":1,"medida":"libre"}]},"dias":[{"id":"lunes","dia_semana":1,"nombre":"Tirón A","mision":1,"enfoque":"Fuerza en barra","fuerza":[{"id":"dominadas_pronadas","nombre":"Dominadas pronadas estrictas","series":5,"medida":"reps","rango":[3,6],"descanso_s":150,"carga":"peso_corporal_lastrable","requiere_barra":true,"sustituto_lluvia":"remo_unilateral_lento","variante_siguiente":"Lastre: mancuerna entre los pies","notas":"Barbilla sobre la barra, sin balanceo. Con más de 8 reps, añade lastre.","principal":true},{"id":"supinadas_negativa","nombre":"Dominadas supinadas con negativa lenta","series":4,"medida":"reps","rango":[5,8],"descanso_s":120,"tempo":"1-0-4","carga":"peso_corporal_lastrable","requiere_barra":true,"sustituto_lluvia":"remo_inclinado_bilateral","notas":"Sube en 1 s y baja en 3 a 4 s.","principal":true},{"id":"dominadas_arquero","nombre":"Dominadas arquero o asimétricas","series":3,"medida":"reps","rango":[4,6],"por_lado":true,"descanso_s":120,"carga":"peso_corporal","requiere_barra":true,"sustituto_lluvia":"remo_unilateral_pausa","variante_siguiente":"Negativa a un brazo","notas":"Un brazo hace casi todo el trabajo."},{"id":"remo_unilateral","nombre":"Remo unilateral con mancuerna, de pie","series":3,"medida":"reps","rango":[10,12],"por_lado":true,"descanso_s":90,"carga":"mancuerna","notas":"Mano libre en el marco o la pared. Pausa de 1 s con el codo atrás."},{"id":"pajaros","nombre":"Pájaros con mancuernas","series":3,"medida":"reps","rango":[15,15],"descanso_s":60,"carga":"mancuerna","notas":"Carga ligera, salud del hombro."},{"id":"curl_supino","nombre":"Curl de bíceps supino con mancuernas","series":3,"medida":"reps","rango":[10,12],"descanso_s":60,"carga":"mancuerna","notas":"Sin impulso."}],"saco_ref":"saco_tecnica_jab","abdomen_ref":"abs_antiextension"},{"id":"martes","dia_semana":2,"nombre":"Empuje A","mision":2,"enfoque":"Fuerza y handstand","fuerza":[{"id":"flexiones_pike","nombre":"Flexiones pike","series":5,"medida":"reps","rango":[4,8],"descanso_s":150,"carga":"peso_corporal","variante_siguiente":"Pike con pies elevados → negativa de handstand push-up","notas":"Cadera alta, cabeza adelantada.","principal":true},{"id":"pseudo_planche","nombre":"Flexiones pseudo-planche","series":4,"medida":"reps","rango":[6,10],"descanso_s":120,"carga":"peso_corporal","notas":"Manos a la altura de la cadera, cuerpo inclinado hacia delante.","principal":true},{"id":"flexiones_arquero","nombre":"Flexiones arquero","series":3,"medida":"reps","rango":[5,8],"por_lado":true,"descanso_s":120,"carga":"peso_corporal","notas":"Cuerpo recto; el brazo de apoyo hace el trabajo."},{"id":"press_unilateral","nombre":"Press de hombro unilateral con mancuerna, de pie","series":3,"medida":"reps","rango":[8,10],"por_lado":true,"descanso_s":90,"tempo":"2-0-3","carga":"mancuerna","notas":"Core apretado."},{"id":"triceps_overhead","nombre":"Extensión de tríceps sobre la cabeza, de pie","series":3,"medida":"reps","rango":[12,12],"descanso_s":60,"carga":"mancuerna","notas":"Codos fijos."},{"id":"handstand_pared","nombre":"Parada de manos en pared","series":4,"medida":"s","rango":[20,45],"descanso_s":90,"carga":"peso_corporal","notas":"Línea hueca, empuja el suelo con los hombros.","habilidad":true}],"saco_ref":"saco_potencia","abdomen_ref":"abs_flexion_oblicuos"},{"id":"jueves","dia_semana":4,"nombre":"Tirón B","mision":3,"enfoque":"Potencia controlada y volumen","fuerza":[{"id":"dominadas_rapidas","nombre":"Dominadas rápidas hasta el pecho","series":5,"medida":"reps","rango":[3,3],"descanso_s":120,"carga":"peso_corporal","requiere_barra":true,"sustituto_lluvia":"remo_explosivo","notas":"Sube rápido, baja controlado. Sin kipping ni balanceo.","habilidad":true,"principal":true},{"id":"dominadas_anchas","nombre":"Dominadas anchas pronadas","series":4,"medida":"reps","rango":[6,10],"descanso_s":120,"carga":"peso_corporal_lastrable","requiere_barra":true,"sustituto_lluvia":"remo_inclinado_abierto","notas":"Desde colgado muerto.","principal":true},{"id":"typewriter","nombre":"Dominadas typewriter","series":3,"medida":"reps","rango":[4,6],"descanso_s":120,"carga":"peso_corporal","requiere_barra":true,"sustituto_lluvia":"ytw_pie","notas":"Lento y sin tirones."},{"id":"isometrica_90","nombre":"Pausa isométrica a mitad de dominada (codos a 90°)","series":4,"medida":"s","rango":[5,10],"descanso_s":120,"carga":"peso_corporal","requiere_barra":true,"sustituto_lluvia":"remo_isometrico","notas":"Sustituye al front lever tuck. Escápulas deprimidas."},{"id":"hollow_hold_j","nombre":"Hollow hold en el suelo","series":3,"medida":"s","rango":[20,40],"descanso_s":90,"carga":"peso_corporal","notas":"Zona lumbar pegada al suelo."},{"id":"encogimientos_escap","nombre":"Encogimientos escapulares colgado","series":3,"medida":"reps","rango":[12,12],"descanso_s":60,"carga":"peso_corporal","requiere_barra":true,"sustituto_lluvia":"encogimientos_mancuerna","notas":"Solo escápulas."},{"id":"curl_martillo","nombre":"Curl martillo con mancuerna","series":3,"medida":"reps","rango":[12,12],"descanso_s":60,"carga":"mancuerna","notas":"Codos pegados."}],"saco_ref":"saco_cuerpo_cabeza","abdomen_ref":"abs_antirrotacion"},{"id":"viernes","dia_semana":5,"nombre":"Empuje B","mision":4,"enfoque":"Hipertrofia y habilidad","fuerza":[{"id":"flexiones_palmada","nombre":"Flexiones explosivas con palmada","series":4,"medida":"reps","rango":[4,6],"descanso_s":120,"carga":"peso_corporal","notas":"Sin fatiga.","habilidad":true,"principal":true},{"id":"flexiones_tempo","nombre":"Flexiones lentas","series":4,"medida":"reps","rango":[8,12],"descanso_s":90,"tempo":"4-1-1","carga":"peso_corporal","notas":"4 s abajo, 1 s pausa, 1 s arriba.","principal":true},{"id":"pike_pausa","nombre":"Pike push-up con pausa de 2 s","series":4,"medida":"reps","rango":[6,10],"descanso_s":90,"carga":"peso_corporal","notas":"Hombros sobre las manos."},{"id":"diamante","nombre":"Flexiones diamante","series":3,"medida":"reps","rango":[10,15],"descanso_s":60,"carga":"peso_corporal","notas":"Codos cerca del torso."},{"id":"laterales","nombre":"Elevaciones laterales con mancuernas","series":4,"medida":"reps","rango":[12,15],"descanso_s":60,"carga":"mancuerna","notas":"Sin balancear el torso."},{"id":"handstand_toques","nombre":"Parada de manos con toques de hombro","series":3,"medida":"reps","rango":[8,12],"descanso_s":90,"carga":"peso_corporal","notas":"Cuenta toques totales.","habilidad":true}],"saco_ref":"saco_velocidad","abdomen_ref":"abs_compresion"},{"id":"sabado","dia_semana":6,"nombre":"Core, agarre y condicionamiento","mision":5,"enfoque":"Isométricos, cargas y circuito","fuerza":[{"id":"colgado_activo","bloque":"A","nombre":"Colgado activo (última serie con toalla)","series":3,"medida":"s","rango":[30,60],"descanso_s":90,"requiere_barra":true,"sustituto_lluvia":"agarre_estatico_mancuernas","carga":"peso_corporal","notas":""},{"id":"hollow_hold","bloque":"A","nombre":"Hollow hold","series":3,"medida":"s","rango":[30,45],"descanso_s":90,"carga":"peso_corporal","notas":""},{"id":"plank_rkc","bloque":"A","nombre":"Plank RKC (máxima tensión)","series":3,"medida":"s","rango":[20,30],"descanso_s":90,"carga":"peso_corporal","notas":""},{"id":"lsit_suelo","bloque":"A","nombre":"L-sit en el suelo","series":4,"medida":"s","rango":[10,20],"descanso_s":90,"carga":"peso_corporal","notas":""},{"id":"plancha_lateral","bloque":"A","nombre":"Plancha lateral","series":3,"medida":"s","rango":[30,30],"por_lado":true,"descanso_s":60,"carga":"peso_corporal","notas":""},{"id":"elevaciones_colgado","bloque":"B","nombre":"Elevaciones de rodillas o piernas colgado","series":4,"medida":"reps","rango":[8,12],"descanso_s":90,"requiere_barra":true,"sustituto_lluvia":"elevaciones_tumbado","notas":"Lentas, sin balanceo.","carga":"peso_corporal"},{"id":"limpiaparabrisas_suelo","bloque":"B","nombre":"Limpiaparabrisas tumbado","series":3,"medida":"reps","rango":[6,8],"por_lado":true,"descanso_s":60,"carga":"peso_corporal","notas":""},{"id":"hollow_rocks","bloque":"B","nombre":"Hollow rocks","series":3,"medida":"reps","rango":[15,20],"descanso_s":60,"carga":"peso_corporal","notas":""},{"id":"granjero","bloque":"C","nombre":"Paseo del granjero","series":4,"medida":"s","rango":[40,40],"descanso_s":60,"carga":"mancuerna","notas":""},{"id":"maleta","bloque":"C","nombre":"Paseo de maleta","series":3,"medida":"s","rango":[30,30],"por_lado":true,"descanso_s":60,"carga":"mancuerna","notas":""},{"id":"overhead_carry","bloque":"C","nombre":"Paseo con mancuerna sobre la cabeza","series":3,"medida":"s","rango":[30,30],"por_lado":true,"descanso_s":60,"carga":"mancuerna","notas":""},{"id":"curl_muneca","bloque":"C","nombre":"Curl de muñeca + curl inverso","series":3,"medida":"reps","rango":[15,20],"descanso_s":60,"carga":"mancuerna","notas":""}],"emom_ref":"emom_sabado","saco_ref":"saco_intervalos","abdomen_ref":"abs_descompresion","bloques":{"A":"Isométricos","B":"Dinámico","C":"Agarre y cargas con mancuernas"}}],"descanso":[{"dia_semana":3,"nombre":"Descanso activo","items":["Caminata 20 a 30 min","Movilidad de hombros, torácica y muñecas","Colgado pasivo 2 a 3 × 30 s"]},{"dia_semana":0,"nombre":"Descanso","items":["Movilidad opcional"]}],"emoms":{"emom_sabado":{"nombre":"EMOM de cierre","duracion_min":12,"requiere_barra":true,"sustituto_lluvia":"emom_lluvia","minutos":[{"patron":"impar","trabajo":"5 dominadas"},{"patron":"par","trabajo":"10 flexiones + 10 hollow rocks"}]},"emom_lluvia":{"nombre":"EMOM de lluvia (sin barra)","duracion_min":12,"ciclo_min":4,"minutos":[{"min":1,"trabajo":"8 a 10 flexiones pike"},{"min":2,"trabajo":"8 remos con mancuerna por lado, de pie, pausa 1 s"},{"min":3,"trabajo":"12 flexiones lentas, tempo 3-0-1"},{"min":4,"trabajo":"12 a 15 hollow rocks"}],"ajuste":"Deben quedarte 15 a 20 s libres por minuto: si sobran más de 20, +2 reps; si quedan menos de 10, -2 reps"}},"sustitutos_lluvia":{"remo_unilateral_lento":{"nombre":"Remo unilateral con mancuerna, tempo 2-1-3","series":4,"medida":"reps","rango":[10,12],"por_lado":true,"descanso_s":90,"carga":"mancuerna"},"remo_inclinado_bilateral":{"nombre":"Remo inclinado con dos mancuernas, de pie, bajada de 3 s","series":4,"medida":"reps","rango":[10,12],"descanso_s":90,"carga":"mancuerna"},"remo_unilateral_pausa":{"nombre":"Remo unilateral con pausa de 2 s arriba","series":3,"medida":"reps","rango":[8,10],"por_lado":true,"descanso_s":90,"carga":"mancuerna"},"remo_explosivo":{"nombre":"Remo unilateral explosivo","series":5,"medida":"reps","rango":[5,5],"por_lado":true,"descanso_s":90,"carga":"mancuerna"},"remo_inclinado_abierto":{"nombre":"Remo inclinado con codos abiertos","series":4,"medida":"reps","rango":[10,12],"descanso_s":90,"carga":"mancuerna"},"remo_isometrico":{"nombre":"Remo isométrico con mancuerna (codo a 90°)","series":4,"medida":"s","rango":[20,30],"por_lado":true,"descanso_s":60,"carga":"mancuerna"},"encogimientos_mancuerna":{"nombre":"Encogimientos con mancuernas","series":3,"medida":"reps","rango":[15,15],"descanso_s":60,"carga":"mancuerna"},"ytw_pie":{"nombre":"Y-T-W inclinado de pie, sin peso","series":3,"medida":"reps","rango":[8,8],"descanso_s":60,"carga":"peso_corporal"},"retracciones_escapulares_pie":{"nombre":"Retracciones escapulares de pie","series":2,"medida":"reps","rango":[12,12],"descanso_s":30,"carga":"peso_corporal"},"agarre_estatico_mancuernas":{"nombre":"Sujeción estática de mancuernas","series":3,"medida":"s","rango":[30,60],"descanso_s":90,"carga":"mancuerna"},"elevaciones_tumbado":{"nombre":"Elevaciones de piernas tumbado","series":4,"medida":"reps","rango":[10,15],"descanso_s":60,"carga":"peso_corporal"}},"abdomen":{"formato":"circuito","nota":"8 a 10 min tras el saco. Descanso 15 a 20 s entre ejercicios y 60 s entre rondas.","rutinas":{"abs_antiextension":{"nombre":"Anti-extensión","rondas":3,"ejercicios":[{"nombre":"Dead bug","medida":"reps","objetivo":10,"por_lado":true},{"nombre":"Plancha con toques de hombro","medida":"reps","objetivo":20},{"nombre":"Hollow hold","medida":"s","objetivo":25}]},"abs_flexion_oblicuos":{"nombre":"Flexión y oblicuos","rondas":3,"ejercicios":[{"nombre":"Crunch inverso","medida":"reps","objetivo":12},{"nombre":"Bicicleta lenta","medida":"reps","objetivo":20},{"nombre":"Plancha lateral con elevación de cadera","medida":"reps","objetivo":10,"por_lado":true}]},"abs_antirrotacion":{"nombre":"Anti-rotación","rondas":3,"nota":"Sin hollow: ya está en la fuerza del jueves","ejercicios":[{"nombre":"Bird dog con 2 s de pausa","medida":"reps","objetivo":8,"por_lado":true},{"nombre":"Plancha con alcance alterno","medida":"reps","objetivo":10,"por_lado":true},{"nombre":"Plancha lateral","medida":"s","objetivo":25,"por_lado":true}]},"abs_compresion":{"nombre":"Compresión","rondas":3,"ejercicios":[{"nombre":"V-ups","medida":"reps","objetivo":10},{"nombre":"Mountain climbers cruzados lentos","medida":"reps","objetivo":20},{"nombre":"Hollow rocks","medida":"reps","objetivo":15}]},"abs_descompresion":{"nombre":"Descompresión (el sábado ya es día de core)","rondas":2,"ejercicios":[{"nombre":"Vacío abdominal","medida":"s","objetivo":20},{"nombre":"Respiración 90/90 tumbado","medida":"s","objetivo":60}]}},"pool":[{"nombre":"Dead bug","medida":"reps","objetivo":10,"por_lado":true,"cat":"antiext"},{"nombre":"Plancha con toques de hombro","medida":"reps","objetivo":20,"cat":"antiext"},{"nombre":"Hollow hold","medida":"s","objetivo":25,"cat":"antiext"},{"nombre":"Plancha con alcance alterno","medida":"reps","objetivo":10,"por_lado":true,"cat":"antiext"},{"nombre":"Plank RKC","medida":"s","objetivo":20,"cat":"antiext"},{"nombre":"Crunch inverso","medida":"reps","objetivo":12,"cat":"flex"},{"nombre":"V-ups","medida":"reps","objetivo":10,"cat":"flex"},{"nombre":"Hollow rocks","medida":"reps","objetivo":15,"cat":"flex"},{"nombre":"Elevaciones de piernas tumbado","medida":"reps","objetivo":12,"cat":"flex"},{"nombre":"Bicicleta lenta","medida":"reps","objetivo":20,"cat":"rot"},{"nombre":"Plancha lateral","medida":"s","objetivo":25,"por_lado":true,"cat":"rot"},{"nombre":"Plancha lateral con elevación de cadera","medida":"reps","objetivo":10,"por_lado":true,"cat":"rot"},{"nombre":"Bird dog con 2 s de pausa","medida":"reps","objetivo":8,"por_lado":true,"cat":"rot"},{"nombre":"Mountain climbers cruzados lentos","medida":"reps","objetivo":20,"cat":"rot"}]},"saco":{"estado":"confirmado","guardia":"ortodoxa","numeracion":{"1":"Jab","2":"Directo de derecha (cross)","3":"Gancho/crochet de izquierda","4":"Gancho/crochet de derecha","5":"Uppercut de izquierda","6":"Uppercut de derecha","sufijo_b":"Al cuerpo (ej. 3b)","defensas":{"S":"Esquiva lateral (slip)","R":"Rotación bajo el golpe (roll)","P":"Pivote"}},"temporizador_defecto":{"aviso_final_s":10,"preparacion_s":10,"sonido":"campana","vibracion":true,"voz_combos":true},"bloques":{"saco_tecnica_jab":{"nombre":"Técnica y jab","asaltos":4,"asalto_s":180,"descanso_s":60,"rpe_objetivo":6,"combos":["1","1-1","1-2","1-1-2","1-2-S-2","1-P-1"],"foco":"Pies y distancia, golpe y salida"},"saco_potencia":{"nombre":"Potencia en combinación","asaltos":4,"asalto_s":180,"descanso_s":60,"rpe_objetivo":8,"combos":["1-2-3","1-2-3-2","3-2-3","1-6-3-2","2-3-2","1-2-5-2"],"foco":"Rotación de cadera, 3 a 5 combos y reset"},"saco_cuerpo_cabeza":{"nombre":"Cuerpo y cabeza","asaltos":4,"asalto_s":180,"descanso_s":60,"rpe_objetivo":7,"combos":["1-2-3b-3","1-2b-3","2-3b-2","1-3b-3-2","5b-3-2","1-2-R-2-3"],"foco":"Cambiar de nivel con las piernas, no inclinando la espalda"},"saco_velocidad":{"nombre":"Velocidad y volumen","asaltos":5,"asalto_s":120,"descanso_s":60,"rpe_objetivo":8,"combos":["1-2","1-2-1-2","3-4-3-4","5-6-5-6"],"foco":"Ráfagas de 20 s rápidas, 40 s técnicas","rafagas":{"trabajo_s":20,"cada_s":60}},"saco_intervalos":{"nombre":"Condicionamiento por intervalos","asaltos":6,"asalto_s":120,"descanso_s":45,"rpe_objetivo":8,"combos":["1-2-3-2","1-2-3b-3","2-3-2","1-1-2"],"foco":"Ritmo constante, ráfaga de 10 s al oír la señal","rafagas":{"trabajo_s":10,"cada_s":30}}},"modo_lluvia":{"tipo":"sombra","nota":"El saco está fuera: con lluvia se hace sombra (shadowboxing) con los mismos asaltos y combos."},"desahogo":{"nombre":"Tiempo para desahogar","descripcion":"Golpeo libre, sin combos dictados. Suelta tensión con técnica.","activo":true,"duracion_s":180,"opciones_s":[60,120,180,300,null],"respiracion_s":30,"patron_respiracion":{"inhala_s":4,"exhala_s":6},"registra_animo":true,"escala_animo":["Muy tenso","Tenso","Normal","Bien","En calma"]}},"ajustes_defecto":{"peso_corporal":{"registrar":true,"preguntar_al_terminar":true},"sonido":true,"vibracion":true,"pantalla_encendida":true,"voz":{"activa":true,"modo":"numeros","intervalo_s":[6,10]},"musica":{"atenuar_en_avisos":true,"volumen":0.8,"volumen_atenuado":0.25},"recordatorio_copia_dias":7},"estimacion_calorias":{"formula":"kcal = MET × peso_kg × horas, sumado bloque por bloque","fuente":"2024 Adult Compendium of Physical Activities (pacompendium.com)","met":{"calistenia_intensa_02020":7.5,"calistenia_moderada_02022":3.8,"calistenia_ligera_planchas_abdominales_02024":2.8,"pesas_varios_ejercicios":3.5,"circuito_intenso_02040":8.0,"saco_general_15110":5.8,"saco_60_golpes_min_15113":7.0,"saco_120_golpes_min_15115":8.5,"reposo_de_pie":1.3},"reglas":{"fuerza":"tiempo de trabajo de cada serie hecha (reps × segundos por rep según tempo, o segundos) + descanso planificado","saco":"MET según RPE anotado: ≥8 → 8,5; 6–7 → 7,0; resto → 5,8; descansos a 1,3; desahogo a 8,5","abdomen":"isométricos a 2,8, repeticiones a 3,8, descansos a 1,3","calentamiento":"10 min a 2,8 proporcional a lo marcado","emom":"minutos completados a 8,0"},"precision":"Estimación ±20–30 %"},"version":3,"variantes":{"dominadas_pronadas":[{"id":"dominadas_pausa","nombre":"Dominadas con pausa de 2 s arriba","series":5,"medida":"reps","rango":[3,5],"descanso_s":150,"carga":"peso_corporal_lastrable","fig":"dominadas_pronadas","sustituto_lluvia":"remo_unilateral_pausa","notas":"Barbilla sobre la barra y aguanta 2 s.","requiere_barra":true},{"id":"dominadas_supinadas","nombre":"Dominadas supinadas estrictas","series":5,"medida":"reps","rango":[4,7],"descanso_s":150,"carga":"peso_corporal_lastrable","fig":"dominadas_pronadas","sustituto_lluvia":"remo_unilateral_lento","notas":"Palmas hacia ti, pecho a la barra.","requiere_barra":true}],"supinadas_negativa":[{"id":"negativas_pronadas","nombre":"Negativas pronadas de 5 s","series":4,"medida":"reps","rango":[3,5],"descanso_s":150,"carga":"peso_corporal","fig":"supinadas_negativa","tempo":"1-0-5","sustituto_lluvia":"remo_inclinado_bilateral","notas":"Sube con un salto o apoyo y baja en 5 s.","requiere_barra":true},{"id":"dominadas_mixtas","nombre":"Dominadas con agarre mixto","series":4,"medida":"reps","rango":[4,6],"descanso_s":120,"carga":"peso_corporal","fig":"dominadas_pronadas","sustituto_lluvia":"remo_unilateral_lento","notas":"Una mano prona y otra supina; cambia en cada serie.","requiere_barra":true}],"dominadas_arquero":[{"id":"dominadas_toalla","nombre":"Dominadas con toalla","series":3,"medida":"reps","rango":[3,6],"descanso_s":120,"carga":"peso_corporal","fig":"dominadas_pronadas","sustituto_lluvia":"agarre_estatico_mancuernas","notas":"Pasa una toalla por la barra y agarra los extremos con una mano.","requiere_barra":true},{"id":"typewriter_a","nombre":"Dominadas typewriter","series":3,"medida":"reps","rango":[3,5],"descanso_s":120,"carga":"peso_corporal","fig":"typewriter","sustituto_lluvia":"ytw_pie","notas":"Lento y sin tirones.","requiere_barra":true}],"remo_unilateral":["remo_inclinado_bilateral","remo_unilateral_pausa"],"pajaros":["ytw_pie","retracciones_escapulares_pie"],"curl_supino":[{"id":"curl_pausa","nombre":"Curl con pausa a 90°","series":3,"medida":"reps","rango":[8,10],"descanso_s":60,"carga":"mancuerna","fig":"curl_supino","tempo":"2-2-2","notas":"Aguanta 2 s con el codo a 90°."},{"id":"curl_martillo_a","nombre":"Curl martillo","series":3,"medida":"reps","rango":[10,12],"descanso_s":60,"carga":"mancuerna","fig":"curl_martillo","notas":"Codos pegados."}],"flexiones_pike":[{"id":"pike_elevado","nombre":"Flexiones pike con pies elevados","series":5,"medida":"reps","rango":[4,7],"descanso_s":150,"carga":"peso_corporal","fig":"flexiones_pike","notas":"Pies en una silla o escalón; cadera alta."},{"id":"negativas_hspu","nombre":"Negativas de handstand push-up en pared","series":4,"medida":"reps","rango":[3,5],"descanso_s":150,"carga":"peso_corporal","fig":"handstand_pared","tempo":"5-0-1","notas":"Baja en 5 s hasta un cojín; sube con apoyo."}],"pseudo_planche":[{"id":"flexiones_pausa","nombre":"Flexiones con pausa de 2 s abajo","series":4,"medida":"reps","rango":[6,10],"descanso_s":120,"carga":"peso_corporal","fig":"flexiones_arquero","notas":"Pecho a un puño del suelo."},{"id":"flexiones_declinadas","nombre":"Flexiones declinadas","series":4,"medida":"reps","rango":[8,12],"descanso_s":120,"carga":"peso_corporal","fig":"flexiones_arquero","notas":"Pies elevados en una silla."}],"flexiones_arquero":[{"id":"flexiones_hindues","nombre":"Flexiones hindúes (dive bomber)","series":3,"medida":"reps","rango":[6,10],"descanso_s":90,"carga":"peso_corporal","fig":"flexiones_pike","notas":"Baja en arco desde pike hasta cobra."},{"id":"flexiones_amplias","nombre":"Flexiones con agarre amplio","series":3,"medida":"reps","rango":[10,15],"descanso_s":90,"carga":"peso_corporal","fig":"flexiones_arquero"}],"press_unilateral":[{"id":"press_arnold","nombre":"Press Arnold de pie","series":3,"medida":"reps","rango":[8,10],"descanso_s":90,"carga":"mancuerna","fig":"press_unilateral","notas":"Gira la palma mientras subes."},{"id":"press_pausa","nombre":"Press con pausa a mitad","series":3,"medida":"reps","rango":[6,8],"descanso_s":90,"carga":"mancuerna","fig":"press_unilateral","tempo":"2-1-2"}],"triceps_overhead":[{"id":"patada_triceps","nombre":"Patada de tríceps inclinado","series":3,"medida":"reps","rango":[12,15],"descanso_s":60,"carga":"mancuerna","fig":"remo_unilateral","notas":"Codo fijo junto al torso."},{"id":"diamante_lentas","nombre":"Flexiones diamante lentas","series":3,"medida":"reps","rango":[8,12],"descanso_s":60,"carga":"peso_corporal","fig":"diamante","tempo":"3-0-1"}],"handstand_pared":[{"id":"handstand_pecho","nombre":"Parada de manos mirando a la pared","series":4,"medida":"s","rango":[20,40],"descanso_s":90,"carga":"peso_corporal","fig":"handstand_pared","habilidad":true,"notas":"Pecho hacia la pared: mejor línea."},{"id":"caminata_pared","nombre":"Caminata de pared","series":3,"medida":"reps","rango":[3,5],"descanso_s":90,"carga":"peso_corporal","fig":"handstand_pared","habilidad":true,"notas":"Sube caminando con los pies por la pared y baja controlado."}],"dominadas_rapidas":[{"id":"dominadas_pecho","nombre":"Dominadas pecho a la barra","series":5,"medida":"reps","rango":[3,5],"descanso_s":120,"carga":"peso_corporal","fig":"dominadas_rapidas","sustituto_lluvia":"remo_explosivo","requiere_barra":true},{"id":"dominadas_cluster","nombre":"Dominadas en clúster (2+2+2)","series":4,"medida":"reps","rango":[6,6],"descanso_s":150,"carga":"peso_corporal","fig":"dominadas_pronadas","sustituto_lluvia":"remo_unilateral_lento","notas":"3 mini series de 2 con 15 s de pausa.","requiere_barra":true}],"dominadas_anchas":[{"id":"dominadas_cerradas","nombre":"Dominadas supinas cerradas","series":4,"medida":"reps","rango":[6,10],"descanso_s":120,"carga":"peso_corporal_lastrable","fig":"dominadas_pronadas","sustituto_lluvia":"remo_inclinado_bilateral","requiere_barra":true},{"id":"dominadas_tuck","nombre":"Dominadas con rodillas al pecho","series":4,"medida":"reps","rango":[5,8],"descanso_s":120,"carga":"peso_corporal","fig":"dominadas_pronadas","sustituto_lluvia":"remo_inclinado_abierto","notas":"Mantén las rodillas arriba: core a tope.","requiere_barra":true}],"typewriter":[{"id":"arquero_b","nombre":"Dominadas arquero","series":3,"medida":"reps","rango":[3,5],"descanso_s":120,"carga":"peso_corporal","fig":"dominadas_arquero","sustituto_lluvia":"remo_unilateral_pausa","requiere_barra":true},{"id":"toalla_b","nombre":"Dominadas con toalla","series":3,"medida":"reps","rango":[3,6],"descanso_s":120,"carga":"peso_corporal","fig":"dominadas_pronadas","sustituto_lluvia":"agarre_estatico_mancuernas","requiere_barra":true}],"isometrica_90":[{"id":"isometrica_arriba","nombre":"Isométrica arriba (barbilla sobre la barra)","series":4,"medida":"s","rango":[5,15],"descanso_s":120,"carga":"peso_corporal","fig":"isometrica_arriba","sustituto_lluvia":"remo_isometrico","requiere_barra":true},{"id":"isometrica_triple","nombre":"Isométrica en 3 alturas","series":3,"medida":"s","rango":[9,15],"descanso_s":120,"carga":"peso_corporal","fig":"isometrica_90","sustituto_lluvia":"remo_isometrico","notas":"3–5 s arriba, a 90° y abajo.","requiere_barra":true}],"hollow_hold_j":[{"id":"plank_j","nombre":"Plank RKC","series":3,"medida":"s","rango":[20,30],"descanso_s":90,"carga":"peso_corporal","fig":"plank_rkc"},{"id":"hollow_rocks_j","nombre":"Hollow rocks","series":3,"medida":"reps","rango":[15,20],"descanso_s":90,"carga":"peso_corporal","fig":"hollow_rocks"}],"encogimientos_escap":["encogimientos_mancuerna","retracciones_escapulares_pie"],"curl_martillo":[{"id":"curl_supino_b","nombre":"Curl de bíceps supino","series":3,"medida":"reps","rango":[10,12],"descanso_s":60,"carga":"mancuerna","fig":"curl_supino"},{"id":"curl_pausa_b","nombre":"Curl con pausa a 90°","series":3,"medida":"reps","rango":[8,10],"descanso_s":60,"carga":"mancuerna","fig":"curl_supino","tempo":"2-2-2"}],"flexiones_palmada":[{"id":"flexiones_despegue","nombre":"Flexiones explosivas (despega las manos)","series":4,"medida":"reps","rango":[5,8],"descanso_s":120,"carga":"peso_corporal","fig":"flexiones_palmada","habilidad":true}],"flexiones_tempo":[{"id":"flexiones_333","nombre":"Flexiones 3-3-3","series":4,"medida":"reps","rango":[6,10],"descanso_s":90,"carga":"peso_corporal","fig":"flexiones_tempo","tempo":"3-3-3","notas":"3 s abajo, 3 s de pausa, 3 s arriba."},{"id":"declinadas_b","nombre":"Flexiones declinadas","series":4,"medida":"reps","rango":[8,12],"descanso_s":90,"carga":"peso_corporal","fig":"flexiones_arquero"}],"pike_pausa":[{"id":"pike_elevado_b","nombre":"Flexiones pike con pies elevados","series":4,"medida":"reps","rango":[5,8],"descanso_s":90,"carga":"peso_corporal","fig":"flexiones_pike"},{"id":"hindues_b","nombre":"Flexiones hindúes","series":4,"medida":"reps","rango":[6,10],"descanso_s":90,"carga":"peso_corporal","fig":"flexiones_pike"}],"diamante":[{"id":"flexiones_cerradas","nombre":"Flexiones con manos cerradas","series":3,"medida":"reps","rango":[10,15],"descanso_s":60,"carga":"peso_corporal","fig":"diamante"},{"id":"patada_triceps_b","nombre":"Patada de tríceps inclinado","series":3,"medida":"reps","rango":[12,15],"descanso_s":60,"carga":"mancuerna","fig":"remo_unilateral"}],"laterales":[{"id":"laterales_parciales","nombre":"Elevaciones laterales parciales (rango alto)","series":4,"medida":"reps","rango":[15,20],"descanso_s":60,"carga":"mancuerna","fig":"laterales"},{"id":"laterales_lentas","nombre":"Elevaciones laterales lentas","series":4,"medida":"reps","rango":[10,12],"descanso_s":60,"carga":"mancuerna","fig":"laterales","tempo":"2-1-3"}],"handstand_toques":[{"id":"handstand_b","nombre":"Parada de manos en pared","series":3,"medida":"s","rango":[30,60],"descanso_s":90,"carga":"peso_corporal","fig":"handstand_pared","habilidad":true},{"id":"caminata_b","nombre":"Caminata de pared","series":3,"medida":"reps","rango":[3,5],"descanso_s":90,"carga":"peso_corporal","fig":"handstand_pared","habilidad":true}],"colgado_activo":[{"id":"colgado_toalla","nombre":"Colgado con toalla","series":3,"medida":"s","rango":[20,40],"descanso_s":90,"carga":"peso_corporal","fig":"colgado_activo","sustituto_lluvia":"agarre_estatico_mancuernas","requiere_barra":true},{"id":"colgado_un_brazo","nombre":"Colgado a un brazo asistido","series":3,"medida":"s","rango":[10,20],"descanso_s":90,"carga":"peso_corporal","fig":"colgado_activo","por_lado":true,"sustituto_lluvia":"agarre_estatico_mancuernas","notas":"La otra mano sujeta una toalla para ayudar.","requiere_barra":true}],"hollow_hold":[{"id":"hollow_largo","nombre":"Hollow hold con brazos extendidos","series":3,"medida":"s","rango":[20,40],"descanso_s":90,"carga":"peso_corporal","fig":"hollow_hold"}],"plank_rkc":[{"id":"plancha_toques_s","nombre":"Plancha alta con toques de hombro","series":3,"medida":"reps","rango":[16,24],"descanso_s":90,"carga":"peso_corporal","fig":"toques_hombro"}],"lsit_suelo":[{"id":"tuck_sit","nombre":"L-sit con rodillas al pecho","series":4,"medida":"s","rango":[10,20],"descanso_s":90,"carga":"peso_corporal","fig":"lsit_suelo"},{"id":"v_ups_s","nombre":"V-ups","series":4,"medida":"reps","rango":[8,12],"descanso_s":90,"carga":"peso_corporal","fig":"v_ups"}],"plancha_lateral":[{"id":"lateral_cadera_s","nombre":"Plancha lateral con elevación de cadera","series":3,"medida":"reps","rango":[8,12],"descanso_s":60,"carga":"peso_corporal","fig":"plancha_lateral_cadera","por_lado":true}],"elevaciones_colgado":[{"id":"rodillas_colgado","nombre":"Rodillas al pecho colgado","series":4,"medida":"reps","rango":[10,15],"descanso_s":90,"carga":"peso_corporal","fig":"elevaciones_colgado","sustituto_lluvia":"elevaciones_tumbado","requiere_barra":true},"elevaciones_tumbado"],"limpiaparabrisas_suelo":[{"id":"bicicleta_s","nombre":"Bicicleta lenta","series":3,"medida":"reps","rango":[20,30],"descanso_s":60,"carga":"peso_corporal","fig":"bicicleta"},{"id":"dead_bug_s","nombre":"Dead bug","series":3,"medida":"reps","rango":[8,12],"descanso_s":60,"carga":"peso_corporal","fig":"dead_bug","por_lado":true}],"hollow_rocks":[{"id":"v_ups_r","nombre":"V-ups","series":3,"medida":"reps","rango":[8,12],"descanso_s":60,"carga":"peso_corporal","fig":"v_ups"},{"id":"crunch_inv_s","nombre":"Crunch inverso","series":3,"medida":"reps","rango":[12,15],"descanso_s":60,"carga":"peso_corporal","fig":"crunch_inverso"}],"granjero":[{"id":"granjero_puntillas","nombre":"Paseo del granjero de puntillas","series":4,"medida":"s","rango":[30,40],"descanso_s":60,"carga":"mancuerna","fig":"granjero"}],"maleta":[{"id":"maleta_pausas","nombre":"Paseo de maleta con pausas","series":3,"medida":"s","rango":[30,40],"descanso_s":60,"carga":"mancuerna","fig":"maleta","por_lado":true}],"overhead_carry":[{"id":"overhead_hold","nombre":"Sujeción estática sobre la cabeza","series":3,"medida":"s","rango":[30,45],"descanso_s":60,"carga":"mancuerna","fig":"overhead_carry","por_lado":true}],"curl_muneca":["agarre_estatico_mancuernas"]},"variacion":{"nota":"Los dos primeros ejercicios de cada misión (principales) cambian cada ciclo; el resto, según la frecuencia elegida en Ajustes."},"rangos_ninja":[{"id":"estudiante","nombre":"Estudiante de la academia","xp":0,"examen":{}},{"id":"genin","nombre":"Genin","xp":1500,"examen":{"test_dominadas":5,"test_flexiones":15,"test_hollow":20}},{"id":"chunin","nombre":"Chūnin","xp":8000,"examen":{"test_dominadas":10,"test_flexiones":30,"test_handstand":30,"test_hollow":45,"test_colgado":45}},{"id":"jonin","nombre":"Jōnin","xp":20000,"examen":{"test_dominadas":15,"test_flexiones":40,"test_pike":15,"test_handstand":60,"test_hollow":60,"test_colgado":60}},{"id":"jonin_elite","nombre":"Jōnin de élite","xp":40000,"examen":{"test_dominadas":20,"test_pike":20,"test_handstand":75,"test_hollow":75,"test_colgado":75,"test_lsit":20}},{"id":"kage","nombre":"Kage","xp":70000,"examen":{"test_dominadas":25,"test_pike":25,"test_handstand":90,"test_hollow":90,"test_colgado":90,"test_lsit":30}}],"xp":{"mision":100,"serie":2,"asalto":10,"ronda_abdomen":5,"record":25,"desahogo":20,"emom":30,"lluvia":15,"extra_base":40,"reto":150,"retos_completos":250,"espera_examen_dias":7,"cardio_base":30,"cardio_min":3},"rutinas_extra":[{"id":"munecas","nombre":"Fortalecimiento de muñecas","emoji":"🖐️","desc":"Muñecas fuertes y estables para golpear, apoyar y colgarte.","duracion_min":12,"fuerza":[{"id":"x_balanceo_munecas","nombre":"Balanceos de muñeca en cuadrupedia","series":2,"medida":"s","rango":[30,30],"descanso_s":30,"carga":"peso_corporal","fig":"balanceo_munecas","notas":"Adelante, atrás y en círculos. Suave."},{"id":"x_curl_muneca","nombre":"Curl de muñeca","series":3,"medida":"reps","rango":[15,20],"descanso_s":45,"carga":"mancuerna","fig":"curl_muneca"},{"id":"x_curl_muneca_inv","nombre":"Curl inverso de muñeca","series":3,"medida":"reps","rango":[15,20],"descanso_s":45,"carga":"mancuerna","fig":"curl_muneca"},{"id":"x_pronacion","nombre":"Pronación y supinación (mancuerna por un extremo)","series":3,"medida":"reps","rango":[10,12],"descanso_s":45,"carga":"mancuerna","fig":"curl_muneca","por_lado":true,"notas":"Sujeta la mancuerna por un extremo y gírala despacio."},{"id":"x_desviacion","nombre":"Desviación radial (martillo de muñeca)","series":3,"medida":"reps","rango":[12,15],"descanso_s":45,"carga":"mancuerna","fig":"curl_martillo","por_lado":true},{"id":"x_plancha_punos","nombre":"Plancha sobre puños","series":3,"medida":"s","rango":[20,30],"descanso_s":45,"carga":"peso_corporal","fig":"plancha_punos","notas":"Muñeca recta, nudillos de índice y medio. Sobre colchoneta."}],"nota":"Si notas dolor articular (no muscular), para. Progresa poco a poco."},{"id":"antebrazos","nombre":"Antebrazos de acero","emoji":"💪","desc":"Volumen y resistencia de antebrazo para un agarre que no se rinde.","duracion_min":15,"fuerza":[{"id":"x_curl_martillo","nombre":"Curl martillo lento","series":3,"medida":"reps","rango":[10,12],"descanso_s":60,"carga":"mancuerna","fig":"curl_martillo","tempo":"2-1-3"},{"id":"x_curl_inverso","nombre":"Curl inverso (agarre prono)","series":3,"medida":"reps","rango":[10,12],"descanso_s":60,"carga":"mancuerna","fig":"curl_supino"},{"id":"x_colgado","nombre":"Colgado activo","series":3,"medida":"s","rango":[30,45],"descanso_s":60,"carga":"peso_corporal","fig":"colgado_activo","requiere_barra":true,"sustituto_lluvia":"agarre_estatico_mancuernas"},{"id":"x_curl_muneca_ant","nombre":"Curl de muñeca","series":2,"medida":"reps","rango":[20,25],"descanso_s":45,"carga":"mancuerna","fig":"curl_muneca"},{"id":"x_granjero","nombre":"Paseo del granjero","series":3,"medida":"s","rango":[40,45],"descanso_s":60,"carga":"mancuerna","fig":"granjero"},{"id":"x_sujecion","nombre":"Sujeción estática pesada","series":2,"medida":"s","rango":[45,60],"descanso_s":60,"carga":"mancuerna","fig":"agarre_estatico_mancuernas"}]},{"id":"punos","nombre":"Puños de acero","emoji":"👊","desc":"Nudillos, muñecas y puño alineado para golpear sin lesionarte.","duracion_min":14,"fuerza":[{"id":"x_plancha_nudillos","nombre":"Plancha sobre nudillos","series":3,"medida":"s","rango":[20,40],"descanso_s":60,"carga":"peso_corporal","fig":"plancha_punos","notas":"Empieza sobre colchoneta o toalla doblada."},{"id":"x_flex_nudillos","nombre":"Flexiones sobre nudillos","series":3,"medida":"reps","rango":[5,12],"descanso_s":90,"carga":"peso_corporal","fig":"flexiones_arquero","notas":"Muñeca recta, apoya índice y medio."},{"id":"x_flex_punos_pausa","nombre":"Flexiones sobre puños con pausa abajo","series":3,"medida":"reps","rango":[5,8],"descanso_s":90,"carga":"peso_corporal","fig":"flexiones_tempo","tempo":"2-2-1"},{"id":"x_cierres","nombre":"Cierres de puño a máxima tensión","series":3,"medida":"reps","rango":[20,20],"descanso_s":45,"carga":"peso_corporal","fig":"agarre_estatico_mancuernas","notas":"Aprieta 1 s y abre del todo."},{"id":"x_alineacion","nombre":"Rectos lentos al saco (alineación de muñeca)","series":2,"medida":"s","rango":[60,60],"descanso_s":60,"carga":"peso_corporal","fig":"combo:1-2","notas":"Lento y preciso: nudillos de índice y medio, muñeca recta. Con vendas."}],"nota":"Nunca golpees superficies duras para \"endurecer\" los nudillos: el acondicionamiento es progresivo y sobre superficies acolchadas."},{"id":"agarre","nombre":"Agarre de gorila","emoji":"🦍","desc":"Colgarte más tiempo, sujetar más fuerte y no soltar nunca.","duracion_min":15,"fuerza":[{"id":"x_colgado_toalla","nombre":"Colgado con toalla","series":3,"medida":"s","rango":[20,40],"descanso_s":90,"carga":"peso_corporal","fig":"colgado_activo","requiere_barra":true,"sustituto_lluvia":"agarre_estatico_mancuernas"},{"id":"x_colgado_un_brazo","nombre":"Colgado a un brazo asistido","series":3,"medida":"s","rango":[10,20],"descanso_s":90,"carga":"peso_corporal","fig":"colgado_activo","por_lado":true,"requiere_barra":true,"sustituto_lluvia":"agarre_estatico_mancuernas"},{"id":"x_colgado_max","nombre":"Colgado muerto máximo","series":2,"medida":"s","rango":[45,90],"descanso_s":120,"carga":"peso_corporal","fig":"colgado_activo","requiere_barra":true,"sustituto_lluvia":"agarre_estatico_mancuernas"},{"id":"x_pinza","nombre":"Pinza en los extremos de la mancuerna","series":3,"medida":"s","rango":[20,30],"descanso_s":60,"carga":"mancuerna","fig":"agarre_estatico_mancuernas","notas":"Sujétala por los discos o extremos con la punta de los dedos."},{"id":"x_granjero_g","nombre":"Paseo del granjero","series":3,"medida":"s","rango":[45,45],"descanso_s":60,"carga":"mancuerna","fig":"granjero"},{"id":"x_dominadas_toalla","nombre":"Dominadas con toalla","series":3,"medida":"reps","rango":[3,6],"descanso_s":120,"carga":"peso_corporal","fig":"dominadas_pronadas","requiere_barra":true,"sustituto_lluvia":"remo_unilateral_lento"}]},{"id":"trucos","nombre":"Trucos calisténicos","emoji":"🤸","desc":"Habilidades de control corporal: equilibrio, fuerza y técnica.","duracion_min":20,"fuerza":[{"id":"x_cuervo","nombre":"Cuervo (crow pose)","series":4,"medida":"s","rango":[10,30],"descanso_s":60,"carga":"peso_corporal","fig":"cuervo","habilidad":true,"notas":"Rodillas sobre los codos, mira al frente. Cojín delante de la cara."},{"id":"x_lsit","nombre":"L-sit en el suelo","series":4,"medida":"s","rango":[10,20],"descanso_s":90,"carga":"peso_corporal","fig":"lsit_suelo","habilidad":true},{"id":"x_handstand","nombre":"Parada de manos en pared","series":4,"medida":"s","rango":[20,45],"descanso_s":90,"carga":"peso_corporal","fig":"handstand_pared","habilidad":true},{"id":"x_caminata","nombre":"Caminata de pared","series":3,"medida":"reps","rango":[3,5],"descanso_s":90,"carga":"peso_corporal","fig":"handstand_pared","habilidad":true},{"id":"x_tuck_lean","nombre":"Inclinación de planche (planche lean)","series":4,"medida":"s","rango":[10,20],"descanso_s":90,"carga":"peso_corporal","fig":"pseudo_planche","habilidad":true,"notas":"Hombros por delante de las manos, brazos bloqueados."},{"id":"x_pino","nombre":"Pino de cabeza en trípode","series":3,"medida":"s","rango":[20,40],"descanso_s":60,"carga":"peso_corporal","fig":"pino_cabeza","habilidad":true,"notas":"Cabeza y manos forman un triángulo. Sobre colchoneta y cerca de una pared. Si tienes molestias cervicales, sáltalo."},{"id":"x_una_mano","nombre":"Flexiones a una mano asistidas","series":3,"medida":"reps","rango":[3,6],"descanso_s":90,"carga":"peso_corporal","fig":"flexiones_arquero","por_lado":true,"habilidad":true}]},{"id":"core","nombre":"Core de hierro","emoji":"🔥","desc":"Bloque intenso de core para un tronco que no se dobla.","duracion_min":15,"fuerza":[{"id":"x_hollow","nombre":"Hollow hold","series":3,"medida":"s","rango":[30,45],"descanso_s":60,"carga":"peso_corporal","fig":"hollow_hold"},{"id":"x_vups","nombre":"V-ups","series":3,"medida":"reps","rango":[10,15],"descanso_s":60,"carga":"peso_corporal","fig":"v_ups"},{"id":"x_rodillas_colgado","nombre":"Rodillas al pecho colgado","series":3,"medida":"reps","rango":[10,15],"descanso_s":60,"carga":"peso_corporal","fig":"elevaciones_colgado","requiere_barra":true,"sustituto_lluvia":"elevaciones_tumbado"},{"id":"x_lateral","nombre":"Plancha lateral con elevación de cadera","series":3,"medida":"reps","rango":[10,12],"descanso_s":45,"carga":"peso_corporal","fig":"plancha_lateral_cadera","por_lado":true},{"id":"x_mountain","nombre":"Mountain climbers cruzados","series":3,"medida":"reps","rango":[20,30],"descanso_s":45,"carga":"peso_corporal","fig":"mountain"},{"id":"x_rkc","nombre":"Plank RKC","series":3,"medida":"s","rango":[20,30],"descanso_s":45,"carga":"peso_corporal","fig":"plank_rkc"}]},{"id":"movilidad","nombre":"Movilidad de hombros","emoji":"🧘","desc":"Descarga y movilidad para hombros sanos tras dominadas y golpes.","duracion_min":10,"fuerza":[{"id":"x_dislocaciones","nombre":"Dislocaciones con toalla","series":2,"medida":"reps","rango":[10,12],"descanso_s":30,"carga":"peso_corporal","fig":"movilidad_brazos","notas":"Toalla tensa y agarre ancho; pasa de delante a atrás."},{"id":"x_colgado_pasivo","nombre":"Colgado pasivo","series":3,"medida":"s","rango":[30,30],"descanso_s":30,"carga":"peso_corporal","fig":"colgado_activo","requiere_barra":true,"sustituto_lluvia":"retracciones_escapulares_pie"},{"id":"x_pecho_marco","nombre":"Estiramiento de pecho en el marco de la puerta","series":2,"medida":"s","rango":[30,30],"descanso_s":15,"carga":"peso_corporal","fig":"retracciones_escapulares_pie","por_lado":true},{"id":"x_rot_externa","nombre":"Rotación externa con mancuerna ligera","series":2,"medida":"reps","rango":[15,15],"descanso_s":30,"carga":"mancuerna","fig":"curl_muneca","por_lado":true,"notas":"Codo pegado al costado, gira el antebrazo hacia fuera."},{"id":"x_ytw","nombre":"Y-T-W inclinado","series":2,"medida":"reps","rango":[8,8],"descanso_s":30,"carga":"peso_corporal","fig":"ytw_pie"}]}],"cardio":{"nota":"Para quemar extra después de entrenar o en días sin correr. Si vas en frío, calienta 2–3 min. El cardio sí usa piernas: es de cuerpo completo.","met":{"hiit":11.0,"hiit_mod":7.0,"vigorosa":7.5,"circuito_pc":6.0,"aerobic_alto":8.0,"circuito_pesas":7.5,"saco_fuerte":8.5,"saco_suave":5.8,"moderada":3.8,"reposo":1.3},"met_fuente":"Compendio de Actividades Físicas 2024: HIIT vigoroso (burpees, escaladores, Tabata) 11,0 · HIIT moderado 7,0 · calistenia vigorosa (jumping jacks, burpees) 7,5 · circuito con peso corporal 6,0 · circuito vigoroso con pesas 7,5 · aeróbic de alto impacto 8,0 · saco a 120 golpes/min 8,5 · saco general 5,8 · reposo 1,3.","rutinas":[{"id":"tabata","emoji":"⚡","nombre":"Tabata del Relámpago","desc":"4 bloques Tabata: 20 s a tope y 10 s de pausa, 8 veces cada uno. Corto y brutal.","nivel":"Duro","impacto":"alto","equipo":[],"formato":"tabata","trabajo_s":20,"descanso_s":10,"rondas":8,"descanso_bloque_s":60,"bloques":[{"nombre":"Burpees","met":"hiit"},{"nombre":"Escaladores","met":"hiit"},{"nombre":"Jumping jacks","met":"hiit"},{"nombre":"Rodillas altas","met":"hiit"}]},{"id":"cuerda","emoji":"🪢","nombre":"Cuerda Fantasma","desc":"Saltos como si tuvieras cuerda, girando las muñecas. El cardio clásico del boxeador, sin cuerda.","nivel":"Medio","impacto":"alto","equipo":[],"formato":"intervalos","rondas":3,"trabajo_s":40,"descanso_s":20,"descanso_ronda_s":60,"ejercicios":[{"nombre":"Saltos básicos (cuerda)","met":"aerobic_alto"},{"nombre":"Boxer skip","met":"aerobic_alto"},{"nombre":"Rodillas altas con cuerda","met":"aerobic_alto","fig":"rodillas_altas"},{"nombre":"Doble rebote rápido","met":"aerobic_alto"},{"nombre":"Sprint de saltos","met":"aerobic_alto","fig":"saltar_cuerda"}]},{"id":"saco_infierno","emoji":"🥊","nombre":"Saco Infierno","desc":"10 rondas de 30 s de ráfaga de rectos y 30 s de rebote con jab, sin descanso. Remate de 60 s.","nivel":"Duro","impacto":"medio","equipo":["saco"],"formato":"intervalos","rondas":10,"descanso_s":0,"descanso_ronda_s":0,"ejercicios":[{"nombre":"Ráfaga de rectos","met":"saco_fuerte","s":30,"tipo":"rafaga","sombra":{"nombre":"Ráfaga de rectos en sombra","met":"hiit_mod","fig":"golpes_rapidos"}},{"nombre":"Rebote con jab","met":"saco_suave","s":30,"activo":true,"sombra":{"nombre":"Rebote con jab en sombra","met":"moderada","fig":"sombra_desplazamiento"}}],"remate":{"nombre":"Remate: golpea sin parar","met":"saco_fuerte","s":60,"tipo":"rafaga","fig":"rafaga_rectos","sombra":{"nombre":"Remate en sombra: sin parar","met":"hiit_mod","fig":"golpes_rapidos"}}},{"id":"forja","emoji":"⚒️","nombre":"Forja de Hierro","desc":"Circuito con una o dos mancuernas de 6–12 kg, todo de pie. Fuerza y pulmones a la vez.","nivel":"Duro","impacto":"bajo","equipo":["mancuernas"],"formato":"intervalos","rondas":4,"trabajo_s":40,"descanso_s":20,"descanso_ronda_s":60,"ejercicios":[{"nombre":"Swing con mancuerna","met":"circuito_pesas"},{"nombre":"Thruster","met":"circuito_pesas"},{"nombre":"Cargada y press","met":"circuito_pesas"},{"nombre":"Remo alto","met":"circuito_pesas"},{"nombre":"Marcha del granjero rápida","met":"circuito_pesas","fig":"granjero"}],"nota":"Espalda neutra en el swing: el impulso sale de la cadera, no de los brazos."},{"id":"emom_kage","emoji":"⏱","nombre":"EMOM del Kage","desc":"16 minutos. Cada minuto una tarea; lo que sobra del minuto es tu descanso.","nivel":"Duro","impacto":"alto","equipo":["mancuernas"],"formato":"emom","minutos":16,"tareas":[{"nombre":"8 burpees","met":"vigorosa"},{"nombre":"30 escaladores (total)","met":"vigorosa"},{"nombre":"6 sprawls","met":"vigorosa"},{"nombre":"12 swings con mancuerna","met":"circuito_pesas"}]},{"id":"escalera","emoji":"🪜","nombre":"Escalera de Burpees","desc":"1 burpee, luego 2, luego 3… hasta 10 (55 en total). Toca «Hecho» en cada escalón.","nivel":"Duro","impacto":"alto","equipo":[],"formato":"escalera","ejercicio":{"nombre":"Burpees","met":"vigorosa"},"desde":1,"hasta":10,"descanso_s":10},{"id":"sigilo","emoji":"🤫","nombre":"Sigilo","desc":"Sin saltos: no molestas a los vecinos y cuidas rodillas y tobillos. Igual se suda.","nivel":"Medio","impacto":"bajo","equipo":[],"formato":"intervalos","rondas":3,"trabajo_s":45,"descanso_s":15,"descanso_ronda_s":60,"ejercicios":[{"nombre":"Marcha alta con golpes arriba","met":"circuito_pc"},{"nombre":"Sentadilla + cros","met":"circuito_pc"},{"nombre":"Escaladores lentos","met":"circuito_pc"},{"nombre":"Burpee sin salto","met":"circuito_pc"},{"nombre":"Golpes rápidos al frente","met":"circuito_pc"},{"nombre":"Patinador sin salto","met":"circuito_pc"}]},{"id":"tormenta","emoji":"🌪️","nombre":"Sombra Tormenta","desc":"Sombra con desplazamientos y sprawls. Ideal para días de lluvia: sin saco ni barra.","nivel":"Medio","impacto":"medio","equipo":[],"formato":"intervalos","rondas":6,"descanso_s":0,"descanso_ronda_s":0,"ejercicios":[{"nombre":"Sombra con desplazamiento","met":"hiit_mod","s":90},{"nombre":"Sprawls","met":"hiit","s":20},{"nombre":"Descanso activo: respira y mueve los pies","met":"moderada","s":30,"activo":true,"fig":"saltar_cuerda"}]}],"pool":[{"nombre":"Burpees","met":"hiit","impacto":"alto"},{"nombre":"Escaladores","met":"hiit","impacto":"alto"},{"nombre":"Jumping jacks","met":"vigorosa","impacto":"alto"},{"nombre":"Rodillas altas","met":"hiit","impacto":"alto"},{"nombre":"Saltos básicos (cuerda)","met":"aerobic_alto","impacto":"alto"},{"nombre":"Boxer skip","met":"aerobic_alto","impacto":"alto"},{"nombre":"Sprawls","met":"hiit","impacto":"alto"},{"nombre":"Marcha alta con golpes arriba","met":"circuito_pc","impacto":"bajo"},{"nombre":"Sentadilla + cros","met":"circuito_pc","impacto":"bajo"},{"nombre":"Burpee sin salto","met":"circuito_pc","impacto":"bajo"},{"nombre":"Golpes rápidos al frente","met":"circuito_pc","impacto":"bajo"},{"nombre":"Patinador sin salto","met":"circuito_pc","impacto":"bajo"},{"nombre":"Escaladores lentos","met":"circuito_pc","impacto":"bajo"},{"nombre":"Sombra con desplazamiento","met":"hiit_mod","impacto":"bajo"},{"nombre":"Ráfaga de rectos al saco","met":"saco_fuerte","impacto":"bajo","equipo":"saco"},{"nombre":"Rebote con jab al saco","met":"saco_suave","impacto":"bajo","equipo":"saco"},{"nombre":"Swing con mancuerna","met":"circuito_pesas","impacto":"bajo","equipo":"mancuernas"},{"nombre":"Thruster","met":"circuito_pesas","impacto":"bajo","equipo":"mancuernas"},{"nombre":"Cargada y press","met":"circuito_pesas","impacto":"bajo","equipo":"mancuernas"},{"nombre":"Remo alto","met":"circuito_pesas","impacto":"bajo","equipo":"mancuernas"}]}};
-const APP_VERSION = '2.2.3';
+const APP_VERSION = '2.3.0';
 const LS_KEY = 'shinobi.v1';
 
 /* =========================================================
@@ -1087,7 +1093,7 @@ function fechaLarga(iso) { const d = parseISO(iso); return DIAS[d.getDay()] + ' 
 const AJUSTES_DEF = {
   inicioCiclo: isoLocal(lunesDe(new Date())),
   sonido: true, vibracion: true, pantallaEncendida: true, animaciones: true,
-  voz: { activa: true, modo: 'numeros', estilo: 'entrenador', ritmo: 'normal', velocidad: 1.1, nombre: '', persona: 'neutral', apodo: '', animo: 'normal', tambores: true, grabaciones: true, efecto: 'guerrero', grave: -4 },
+  voz: { activa: true, modo: 'numeros', estilo: 'entrenador', ritmo: 'normal', velocidad: 1.1, nombre: '', persona: 'original', apodo: '', animo: 'normal', tambores: false, grabaciones: true, efecto: 'guerrero', grave: -4 },
   variar: { frecuencia: 'quincenal' }, saco: { estilo: 'auto' }, ytKey: '',
   avisoFinal: 10, preparacion: 10,
   desahogo: { activo: true, duracion: 180, respiracion: 30, animo: true },
@@ -1123,7 +1129,8 @@ function normalizar(st) {
   }
   // v2.2: la voz de guerrero pasa a ser la predeterminada
   if (!st.ajustes.voz._v22) { st.ajustes.voz._v22 = 1; }
-  if (!st.ajustes.voz._v223) { st.ajustes.voz._v223 = 1; st.ajustes.voz.persona = 'neutral'; st.ajustes.voz.nombre = ''; }
+  if (!st.ajustes.voz._v223) { st.ajustes.voz._v223 = 1; }
+  if (!st.ajustes.voz._v230) { st.ajustes.voz._v230 = 1; st.ajustes.voz.persona = 'original'; st.ajustes.voz.nombre = ''; st.ajustes.voz.tambores = false; }
   // versión 3: cardio y nuevas reglas de XP
   if (!pg.cardio && D.cardio) pg.cardio = clone(D.cardio);
   pg.xp = Object.assign(clone(D.xp || {}), pg.xp || {});
@@ -1388,7 +1395,7 @@ const AudioIOS = {
   async prueba() {
     this.desbloquear();
     // la voz se lanza dentro del toque (iPhone la bloquea si se llama más tarde)
-    Voz.decir(['Prueba de sonido.', 'Si me escuchas, todo está listo.'], { prio: 2 });
+    Voz.decir('Prueba de sonido. Si me escuchas, todo está listo.', { prio: 2, fijo: true });
     setTimeout(() => Sonido.campana(1), 3800);
     if (Musica.lista.length && !Musica.sonando) setTimeout(() => Musica.play(0), 6000);
     setTimeout(() => { const e = this.estado(); toast('Audio: ' + e.contexto + ' · sesión ' + e.sesion + ' · ' + e.voces + ' voces · ' + e.voz + ' · voz habló: ' + e.habla, 6000); }, 2500);
@@ -1407,40 +1414,38 @@ const Voz = {
   init() {
     if (!('speechSynthesis' in window)) return;
     this._pick = () => {
-      const pref = S && S.ajustes.voz.nombre, vs = this.voces();
-      // elegida a mano > Jorge > voz por defecto del sistema (null = no se fuerza ninguna)
-      this.voz = (pref && vs.find(v => v.name === pref)) || vs.find(v => /jorge/i.test(v.name)) || null;
+      const pref = S && S.ajustes.voz.nombre;
+      const nota = v => (pref && v.name === pref ? 100 : 0) + (/(enhanced|premium|mejorad|natural|neural)/i.test(v.name) ? 20 : 0)
+        + (/(paulina|m[oó]nica|jorge|juan|diego|sabina|google)/i.test(v.name) ? 10 : 0) + (/^es[-_](EC|MX|US|419|CO|PE|AR)/i.test(v.lang) ? 5 : 0) + (v.localService ? 2 : 0);
+      this.voz = this.voces().sort((a, b) => nota(b) - nota(a))[0] || null;
     };
-    this._pick(); speechSynthesis.onvoiceschanged = () => { this._pick(); if (typeof UI !== 'undefined' && UI.vista === 'ajustes' && $('#modal').classList.contains('hidden')) render(); };
+    this._pick(); speechSynthesis.onvoiceschanged = this._pick;
   },
   // prio 2 = aviso importante (puede cortar); prio 1 = combo o frase (no corta lo que se está diciendo)
-  // txt puede ser una lista: cada parte se dice con su propia entonación (más énfasis en la segunda)
   decir(txt, o = {}) {
+    if (Array.isArray(txt)) txt = txt.filter(Boolean).join(' ');
     if (!S.ajustes.voz.activa || !('speechSynthesis' in window) || !txt) return;
-    const partes = (Array.isArray(txt) ? txt : [txt]).filter(Boolean);
-    if (!partes.length) return;
     try {
-      if (Grab.sonando()) { if ((o.prio ?? 1) < 2) return; }
+      if (Grab.sonando() && (o.prio ?? 1) < 2) return;
       if (speechSynthesis.speaking || speechSynthesis.pending) {
         if ((o.prio ?? 1) < 2 && Date.now() - this.hablandoDesde < 4000) return;
         speechSynthesis.cancel();
-        setTimeout(() => partes.forEach((p, i) => this._hablar(p, o, i)), 90);   // en iPhone se pierde la frase si se habla justo tras cancelar
+        setTimeout(() => this._hablar(txt, o), 90);   // en iPhone se pierde la frase si se habla justo tras cancelar
         return;
       }
-      partes.forEach((p, i) => this._hablar(p, o, i));
+      this._hablar(txt, o);
     } catch (e) { }
   },
-  _hablar(txt, o, i = 0) {
+  _hablar(txt, o) {
     try {
-      const u = new SpeechSynthesisUtterance(txt), base = S.ajustes.voz.velocidad || 1.1, pr = Coach.prosodia(o.fijo ? 0 : (o.energia || 0), o.fijo ? 0 : i, txt);
-      u.lang = this.voz ? this.voz.lang : (this.voces()[0] || {}).lang || 'es-ES'; if (this.voz) u.voice = this.voz;
-      const fijo = o.fijo || Coach.p().plano;
-      u.rate = Math.min(1.7, Math.max(0.7, (o.rate || base) * pr.rate * (fijo ? 1 : rnd(0.97, 1.05))));
-      u.pitch = Math.min(1.6, Math.max(0.42, (o.pitch || 1) * pr.pitch * (fijo ? 1 : rnd(0.96, 1.05)))); u.volume = 1;
-      u.onstart = () => { this.hablandoDesde = Date.now(); AudioIOS.vozHablo = true; AudioIOS.vozLista = true; };
-      u.onend = u.onerror = () => { if (!speechSynthesis.pending) this.hablandoDesde = 0; reanudarAudio(); };
+      const u = new SpeechSynthesisUtterance(txt), base = S.ajustes.voz.velocidad || 1.1;
+      u.lang = this.voz ? this.voz.lang : 'es-ES'; if (this.voz) u.voice = this.voz;
+      u.rate = Math.min(1.6, Math.max(0.7, (o.rate || base) * (o.fijo ? 1 : rnd(0.96, 1.07))));
+      u.pitch = o.pitch || (o.fijo ? 1 : rnd(0.94, 1.12)); u.volume = 1;
+      u.onstart = () => { this.hablandoDesde = Date.now(); AudioIOS.vozHablo = true; };
+      u.onend = u.onerror = () => { this.hablandoDesde = 0; reanudarAudio(); };
       this.hablandoDesde = Date.now();
-      Musica.atenuar(1.2 + txt.length * 0.065);
+      Musica.atenuar(1.2 + txt.length * 0.06);
       speechSynthesis.resume();
       speechSynthesis.speak(u);
     } catch (e) { }
@@ -1455,7 +1460,6 @@ const Voz = {
   }
 };
 
-
 /* =========================================================
    ENTRENADOR DE VOZ: personalidades, frases por momento,
    sin repetir, con entonación que sube con el esfuerzo.
@@ -1464,6 +1468,17 @@ const Voz = {
    "|" separa partes que se dicen con énfasis distinto.
    ========================================================= */
 const PERSONAS = {
+  original: {
+    nombre: 'Original', emoji: '🔊', desc: 'La voz de siempre.', pitch: 1, rate: 1, exP: 0, plano: true,
+    lineas: {
+      inicio: ['Prepárate'], asalto: ['¡Asalto {n}!'], ultimo: ['¡Asalto {n}!'], mitad: [], s30: ['¡Treinta segundos!'], s10: ['¡Diez! ¡Todo lo que tengas!'],
+      descanso: ['Descanso. Respira profundo.', 'Buen asalto. Recupera.', 'Descanso. Suelta los hombros.'], descanso10: ['Diez segundos. Prepárate.'],
+      rafaga: ['¡Ráfaga!'], finRafaga: ['Técnica'],
+      animo: ['¡Manos arriba!', '¡Respira!', '¡Muévete!', '¡Eso es!', '¡Más rápido!', 'Barbilla abajo', '¡Vamos!', 'Vuelve a tu guardia', '¡Gira la cadera!', 'Pies activos', '¡Buen golpe!', 'Exhala en cada golpe'],
+      fin: ['Terminado. Buen trabajo.', 'Bloque completado. Gran trabajo, shinobi.', 'Tiempo. Eso fue duro, bien hecho.'],
+      ej: ['{ej}'], sig: ['Descanso. Sigue {sig}'], ultimaRonda: ['Última ronda'], ronda: ['Ronda {n}'], desahogo: ['Suelta todo'], serie: ['A trabajar'], rango: ['¡Felicidades! Ahora eres {r}']
+    }
+  },
   neutral: {
     nombre: 'Neutral', emoji: '🎙️', desc: 'Voz normal del celular. Claro y directo.', pitch: 1, rate: 1, exP: 0, plano: true,
     lineas: {
@@ -1572,10 +1587,10 @@ const PERSONAS = {
 };
 const Coach = {
   bolsas: {}, ult: {},
-  p() { return PERSONAS[S.ajustes.voz.persona] || PERSONAS.neutral; },
+  p() { return PERSONAS[S.ajustes.voz.persona] || PERSONAS.original; },
   frase(key, v = {}) {
-    const per = S.ajustes.voz.persona in PERSONAS ? S.ajustes.voz.persona : 'neutral';
-    const L = this.p().lineas[key] || PERSONAS.neutral.lineas[key]; if (!L || !L.length) return null;
+    const per = S.ajustes.voz.persona in PERSONAS ? S.ajustes.voz.persona : 'original';
+    const L = this.p().lineas[key] || PERSONAS.original.lineas[key]; if (!L || !L.length) return null;
     const id = per + key; let b = this.bolsas[id];
     if (!b || !b.length) { b = this.bolsas[id] = L.map((_, i) => i).sort(() => Math.random() - 0.5); if (b.length > 1 && b[b.length - 1] === this.ult[id]) b.unshift(b.pop()); }
     const i = b.pop(); this.ult[id] = i;
@@ -1589,12 +1604,11 @@ const Coach = {
     if (!S.ajustes.voz.activa) return false;
     if (S.ajustes.voz.grabaciones !== false && Grab.tiene(key)) { if ((o.prio ?? 2) < 2 && (Grab.sonando() || speechSynthesis.speaking)) return false; Grab.play(key); return true; }
     const f = this.frase(key, v); if (!f) return false;
-    Voz.decir(f, Object.assign({ prio: 2 }, o)); return true;
+    Voz.decir(f.join(' '), Object.assign({ prio: 2 }, o)); return true;
   },
   demo() {
-    Sonido.init(); this.decir('inicio', {}, { energia: 0.2 });
-    setTimeout(() => Sonido.doble(), 3200);
-    setTimeout(() => { Sonido.redoble(1.4); setTimeout(() => this.decir('s10', {}, { energia: 1 }), 1500); }, 5200);
+    Sonido.init(); const c = uno(['1-2-3b', '1-2-PD', 'S-2-3', 'TE-1-2-LD']);
+    Voz.decir('¡Vamos! ' + comboVoz(c), { prio: 2 }); toast(c + ' → ' + comboNombre(c));
   }
 };
 
@@ -1785,7 +1799,7 @@ const Wake = {
    1 jab · 2 cross · 3/4 gancho · 5/6 uppercut · b = al cuerpo
    S esquiva · R rueda · P pivote
    ========================================================= */
-const DEF = { S: ['Esquiva', 'esquiva'], R: ['Rueda', 'rueda'], P: ['Pivote', 'pivota'] };
+const DEF = { S: ['Esquiva', 'esquiva'], R: ['Rueda', 'rueda'], P: ['Pivote', 'pivota'], B: ['Bloqueo', 'cúbrete'], PA: ['Parada', 'para'], CH: ['Chequeo', 'chequea'], VA: ['Valla', 'manos arriba'], PL: ['Palma', 'palma'], SA: ['Salida', 'sal'] };
 function nombreGolpe(g) {
   const z = P().saco.guardia === 'zurda';
   const de = n => (n % 2 ? (z ? 'der.' : 'izq.') : (z ? 'izq.' : 'der.'));
@@ -2171,7 +2185,7 @@ const Timer = {
     $('#tmRonda').textContent = s.ronda ? s.ronda + '/' + s.total : '';
     $('#tmInfo').textContent = s.info || '';
     $('#tmCombo').textContent = s.combo || ''; $('#tmComboN').textContent = '';
-    $('#tmCombo').style.fontSize = (s.tipo === 'emom' || s.cardio) ? 'min(9vw,40px)' : '';
+    $('#tmCombo').style.fontSize = (s.tipo === 'emom' || s.cardio || (s.dojo && !s.asalto)) ? 'min(9vw,40px)' : '';
     $('#tmResp').classList.toggle('hidden', s.tipo !== 'respira');
     const fk = s.fig || null; t.classList.toggle('con-fig', !!fk);
     if (fk) Fig.poner($('#tmFig'), fk); else $('#tmFig').classList.add('hidden');
@@ -2672,6 +2686,261 @@ function timerCardio(r, lluvia, sesionId) {
   });
 }
 
+
+/* =========================================================
+   DOJO: aprender a pelear y a defenderte (saco o sombra)
+   + rutinas de combate para los días sin fuerza.
+   Códigos extra: B bloqueo · PA parada · CH chequeo de patada ·
+   VA valla (manos abiertas) · PL golpe de palma · SA salida
+   ========================================================= */
+const DOJO_MODULOS = [
+  ['base', '1 · Fundamentos'], ['def', '2 · Defensa'], ['contra', '3 · Contraataque'], ['mt', '4 · Muay Thai'], ['dp', '5 · Defensa personal']
+];
+const DOJO = [
+  { id: 'guardia', mod: 'base', emoji: '🧍', nombre: 'Guardia y postura', obj: 'Una base estable desde la que puedes golpear y defenderte.',
+    puntos: ['Pies a la anchura de los hombros, el izquierdo adelante y el talón trasero un poco levantado.', 'Rodillas flexionadas y el peso repartido entre las dos piernas.', 'Mano izquierda a la altura de los ojos; la derecha pegada a la mejilla.', 'Codos cerca del cuerpo para cubrir las costillas.', 'Barbilla abajo: mira por encima de los guantes.'],
+    errores: ['Pies en línea: pierdes el equilibrio al golpear.', 'Bajar la mano que no golpea.', 'Piernas rígidas y talones clavados.'],
+    drill: { rondas: 3, trabajo_s: 90, descanso_s: 30, combos: ['B', '1', '1-1', 'B', '1-2', 'P'], cues: ['Barbilla abajo', 'Codos pegados', 'Mano derecha en la mejilla', 'Rodillas flexionadas', 'Respira'] } },
+  { id: 'pies', mod: 'base', emoji: '👣', nombre: 'Desplazamientos', obj: 'Moverte sin perder la guardia ni el equilibrio.',
+    puntos: ['Paso y arrastre: se mueve primero el pie del lado hacia donde vas y el otro lo sigue.', 'Nunca cruces los pies.', 'Pasos cortos: siempre listo para golpear o salir.', 'Pivote: gira sobre la punta del pie adelantado para cambiar de ángulo.', 'Entra con el jab y sal con un paso atrás.'],
+    errores: ['Saltar en lugar de deslizar.', 'Cruzar los pies al ir de lado.', 'Pasos tan largos que te desarman la guardia.'],
+    drill: { mov: [['Adelante y atrás en guardia, paso y arrastre', 45], ['De lado a lado sin cruzar los pies', 45]], rondas: 3, trabajo_s: 90, descanso_s: 30, combos: ['1', '1-SA', 'P', '1-2-SA', 'P-1', '1-1-P'], cues: ['Paso y arrastre', 'No cruces los pies', 'Pivota', 'Pasos cortos', 'Golpea y sal'] } },
+  { id: 'rectos', mod: 'base', emoji: '🎯', nombre: 'Jab y cross', obj: 'Los golpes más rápidos y seguros: abren todo lo demás.',
+    puntos: ['Jab: extiende el brazo girando el puño y vuelve por el mismo camino.', 'El hombro del jab sube para proteger la barbilla.', 'Cross: gira la cadera y el pie trasero; el peso pasa adelante.', 'Exhala con fuerza en cada golpe.', 'La mano que no golpea se queda en la cara.'],
+    errores: ['Bajar la mano contraria al golpear.', 'Abrir el codo hacia fuera.', 'Quedarte con el brazo estirado.'],
+    drill: { rondas: 3, trabajo_s: 120, descanso_s: 45, combos: ['1', '2', '1-2', '1-1-2', '1-2-1', '2b-2', '1-2-1-2'], cues: ['Gira el puño', 'Vuelve a la guardia', 'Gira la cadera en el cross', 'Exhala', 'Barbilla abajo'] } },
+  { id: 'curvos', mod: 'base', emoji: '🪝', nombre: 'Ganchos y uppercuts', obj: 'Golpes de corta distancia que entran por los lados y por debajo.',
+    puntos: ['Gancho: codo a unos 90°, gira la cadera y el pie del mismo lado.', 'Golpea con los nudillos, no con la muñeca doblada.', 'Uppercut: baja un poco con las piernas y sube con la cadera.', 'Al cuerpo: dobla las rodillas, no la cintura.', 'Después de cada golpe, vuelve a tu guardia.'],
+    errores: ['Abrir el gancho como un swing.', 'Tirar el brazo atrás antes del uppercut (se ve venir).', 'Inclinarte hacia delante para golpear al cuerpo.'],
+    drill: { rondas: 3, trabajo_s: 120, descanso_s: 45, combos: ['3', '1-3', '2-3', '5-2', '1-2-3', '3b-3', '6-3-2'], cues: ['Codo a 90 grados', 'Gira el pie', 'Sube con las piernas', 'Dobla las rodillas, no la cintura'] } },
+  { id: 'bloqueos', mod: 'def', emoji: '🛡️', nombre: 'Bloqueos y paradas', obj: 'Detener o desviar golpes sin perder la posición.',
+    puntos: ['Cubrirte: guantes en las sienes y codos juntos; absorbe con los antebrazos.', 'Parada: con la mano derecha desvía el jab hacia abajo con un movimiento corto.', 'Contra ganchos: levanta el codo pegado a la cabeza.', 'No cierres los ojos.', 'Bloquea y responde enseguida.'],
+    errores: ['Movimientos amplios que abren huecos.', 'Cerrar los ojos o girar la cara.', 'Quedarte solo cubriéndote sin responder.'],
+    drill: { rondas: 3, trabajo_s: 90, descanso_s: 30, combos: ['B', 'PA-1', 'B-2', 'PA-2', 'B-3-2', 'PA-1-2'], cues: ['Ojos abiertos', 'Movimientos cortos', 'Bloquea y responde', 'Codos al cuerpo'], nota: 'Imagina el golpe que llega. Para practicar bloqueos de verdad, hace falta un compañero que lance despacio.' } },
+  { id: 'esquivas', mod: 'def', emoji: '🌀', nombre: 'Esquivas y rodadas', obj: 'Que el golpe no te toque y quedar listo para contraatacar.',
+    puntos: ['Esquiva: gira el torso y saca la cabeza de la línea del golpe unos centímetros.', 'Rodada: dobla las rodillas y pasa por debajo del gancho dibujando una U.', 'Manos arriba durante todo el movimiento.', 'Mira al frente, no al suelo.', 'Sal de la esquiva con un golpe.'],
+    errores: ['Esquivar demasiado lejos (pierdes la posición).', 'Bajar las manos al moverte.', 'Agacharte doblando la espalda.'],
+    drill: { rondas: 3, trabajo_s: 120, descanso_s: 45, combos: ['S', 'R', 'S-2', 'R-3', '1-2-S', '1-2-R-2', 'S-S-2-3'], cues: ['Mueve la cabeza', 'Dobla las rodillas', 'Manos arriba', 'Esquiva y castiga'] } },
+  { id: 'angulos', mod: 'def', emoji: '📐', nombre: 'Salidas en ángulo', obj: 'No quedarte en la línea de ataque después de combinar.',
+    puntos: ['Después de combinar, sal en ángulo, no en línea recta hacia atrás.', 'Pivota sobre el pie adelantado para quedar al costado.', 'El paso lateral hacia tu izquierda te aleja de la mano fuerte del rival.', 'Golpea, sal y vuelve a entrar.'],
+    errores: ['Retroceder siempre en línea recta.', 'Quedarte quieto admirando el golpe.'],
+    drill: { rondas: 3, trabajo_s: 120, descanso_s: 45, combos: ['1-2-P', '1-2-SA', '3-P', '1-P-1', '2-3-P', '1-2-3-SA'], cues: ['Golpea y sal', 'Cambia de ángulo', 'Pivota', 'No te quedes en línea'] } },
+  { id: 'def_patadas', mod: 'def', emoji: '🦵', nombre: 'Defensa contra patadas', obj: 'Recibir la patada con la espinilla o frenarla antes de que llegue.',
+    puntos: ['Chequeo: levanta la rodilla adelantada y gira la espinilla hacia fuera.', 'Contra la patada alta: brazo pegado a la cabeza.', 'Teep para frenar al que entra.', 'Vuelve rápido a la guardia y contraataca.'],
+    errores: ['Levantar la pierna sin girarla (recibes en la rodilla).', 'Inclinarte hacia atrás y perder la base.'],
+    drill: { rondas: 3, trabajo_s: 90, descanso_s: 30, combos: ['CH', 'CH-2', 'TE', 'CH-1-2', 'B-PD', 'TE-1-2'], cues: ['Gira la espinilla', 'Guardia alta', 'Chequea y responde', 'Vuelve a tu base'], nota: 'Los chequeos se practican en sombra o lento. Patea el saco solo si está bien anclado.' } },
+  { id: 'contras', mod: 'contra', emoji: '⚡', nombre: 'Defender y responder', obj: 'Convertir cada defensa en un ataque.',
+    puntos: ['La mejor contra sale mientras el rival recoge su golpe.', 'La esquiva carga la cadera: el golpe sale de ese mismo movimiento.', 'Combinaciones cortas de 2 o 3 golpes.', 'Contraataca y sal: no te quedes en el sitio.'],
+    errores: ['Esperar demasiado para responder.', 'Responder con combinaciones largas y quedarte expuesto.'],
+    drill: { rondas: 4, trabajo_s: 120, descanso_s: 45, combos: ['S-2', 'PA-2', 'R-3-2', 'B-3-2', 'S-2-3', 'PA-1-2-3'], cues: ['Respuesta inmediata', 'Paciencia', 'Lee el golpe', 'Contra y sal'] } },
+  { id: 'distancia', mod: 'contra', emoji: '📏', nombre: 'Control de la distancia', obj: 'Mantener al rival donde a ti te conviene.',
+    puntos: ['El jab mide la distancia y frena al que entra.', 'El teep empuja y aleja.', 'Cuando estás fuera de su alcance, no estás en peligro.', 'Entra con combinación y vuelve a salir.'],
+    errores: ['Quedarte a media distancia sin golpear.', 'Entrar sin tapar el camino con el jab.'],
+    drill: { rondas: 3, trabajo_s: 120, descanso_s: 45, combos: ['1', '1-1', 'TE', '1-TE', '1-2-SA', 'TE-1-2'], cues: ['Usa el jab', 'Mantén la distancia', 'Teep para controlar', 'Entra y sal'] } },
+  { id: 'patada', mod: 'mt', emoji: '🦶', nombre: 'Patada circular', obj: 'La patada básica del Muay Thai, potente y segura.',
+    puntos: ['Pivota sobre la punta del pie de apoyo: el talón apunta al objetivo.', 'Gira la cadera y golpea con la espinilla, no con el pie.', 'El brazo del mismo lado baja de contrapeso; el otro protege la cara.', 'Vuelve a la guardia por el mismo camino.'],
+    errores: ['Patear con el empeine (te lesionas).', 'No girar el pie de apoyo.', 'Bajar las dos manos.'],
+    drill: { rondas: 3, trabajo_s: 120, descanso_s: 45, combos: ['PD', '1-PD', '1-2-PD', 'LD', '2-LD', '3-2-PD'], cues: ['Gira la cadera', 'Patea con la espinilla', 'Guardia alta al patear', 'Vuelve a tu guardia'], nota: 'Empieza suave para acondicionar la espinilla. Patea el saco solo si está bien anclado.' } },
+  { id: 'clinch', mod: 'mt', emoji: '🐘', nombre: 'Rodillas y codos', obj: 'Las armas de la distancia más corta.',
+    puntos: ['Rodilla: empuja la cadera hacia delante con la punta del pie hacia abajo.', 'Si sujetas, tira de las manos hacia ti mientras sube la rodilla.', 'Codo: golpea con la punta en un arco corto y horizontal.', 'La mano libre siempre cubre la cara.'],
+    errores: ['Levantar la rodilla sin empujar la cadera.', 'Abrir el codo como un gancho largo.'],
+    drill: { rondas: 3, trabajo_s: 90, descanso_s: 30, combos: ['RD', 'RI', 'RD-RI', 'CD', 'CI-CD', '1-2-CD', 'RD-RD-RI'], cues: ['Cadera adelante', 'Rodillas al centro', 'Codo corto', 'Mano libre en la cara'] } },
+  { id: 'valla', mod: 'dp', emoji: '✋', nombre: 'La valla y la distancia', obj: 'Evitar la pelea y, si no queda otra, estar preparado.',
+    puntos: ['Lo primero siempre es evitar: aléjate, busca gente y pide ayuda.', 'Si alguien se acerca agresivo: manos abiertas arriba, a la altura del pecho. Parece calma, pero te protege.', 'Di en voz alta y firme: «¡Atrás!».', 'Mantén un brazo de distancia con los pies en guardia.', 'Si te ataca: golpe rápido y escapa. No te quedes a pelear.'],
+    errores: ['Cerrar los puños y provocar más.', 'Dejar que se acerque a menos de un brazo.', 'Quedarte después de golpear.'],
+    drill: { mov: [['Valla: manos abiertas, pies en guardia, mantén la distancia', 45]], rondas: 3, trabajo_s: 90, descanso_s: 30, combos: ['VA', 'VA-PL', 'VA-PL-SA', 'VA-1-2-SA', 'VA-SA'], cues: ['¡Atrás!', 'Distancia', 'Manos abiertas', 'Golpea y escapa'] } },
+  { id: 'corta', mod: 'dp', emoji: '💥', nombre: 'Palma, codo y rodilla', obj: 'Golpes simples y eficaces a muy corta distancia.',
+    puntos: ['Palma: mano abierta y dedos hacia atrás; golpea con la base de la mano.', 'Si está muy cerca, usa el codo.', 'Si te sujeta, rodilla al cuerpo.', 'Termina siempre buscando la salida.'],
+    errores: ['Golpear con el puño cerrado sin vendas (te rompes la mano).', 'Quedarte a intercambiar golpes.'],
+    drill: { rondas: 3, trabajo_s: 90, descanso_s: 30, combos: ['PL', 'PL-CD', 'PL-RD', 'VA-PL-CD-SA', 'PL-PL-RD-SA'], cues: ['Base de la mano', 'Corto y rápido', 'Rodilla si te sujeta', 'Busca la salida'] } },
+  { id: 'escape', mod: 'dp', emoji: '🏃', nombre: 'Romper el contacto y escapar', obj: 'Crear espacio y salir corriendo hacia un lugar seguro.',
+    puntos: ['Si te empujan: base ancha, rodillas flexionadas y centro bajo.', 'Si te agarran la muñeca: gira hacia el pulgar (el punto débil del agarre) y tira con fuerza.', 'Crea espacio con un empujón o una palma y corre hacia la gente o la luz.', 'Los agarres se practican con un compañero o en una clase con instructor.'],
+    errores: ['Forcejear contra la fuerza del agarre.', 'Correr hacia un lugar aislado.'],
+    drill: { mov: [['Base ante un empujón: baja la cadera y recupera la guardia', 40], ['Giro de muñeca hacia el pulgar, despacio, ambos lados', 40]], rondas: 3, trabajo_s: 60, descanso_s: 30, combos: ['SA', 'PL-SA', 'VA-PL-SA', 'B-PL-SA'], cues: ['Crea espacio', '¡Sal!', 'Base baja', 'Corre hacia la gente'], sprint: 3 } }
+];
+const DOJO_NOTA = 'La mejor defensa personal es evitar el conflicto y escapar. Esto entrena reflejos, golpes y desplazamientos en solitario; para agarres, derribos o situaciones con armas, busca una clase con instructor.';
+
+// Rutinas de combate completas: en lugar de la misión de fuerza
+const COMBATE = [
+  { id: 'boxeo', emoji: '🥊', nombre: 'Boxeo completo', desc: 'Técnica, potencia y condición física, como una clase de boxeo.',
+    bloques: [
+      { mov: 'Movilidad de hombros, cuello y cadera', s: 120 }, { titulo: 'Sombra suave', rondas: 1, trabajo_s: 180, descanso_s: 30, combos: ['1', '1-2', '1-1-2', '3', '1-2-3'], suave: 1 },
+      { titulo: 'Técnica', rondas: 3, trabajo_s: 180, descanso_s: 60, combos: ['1-2', '1-2-3', '1-1-2', '2-3-2', '1-2-S-2', '1-6-3-2', '3b-3'] },
+      { titulo: 'Potencia', rondas: 3, trabajo_s: 120, descanso_s: 45, combos: ['2-3-2', '1-2-3-2', '3-2-3', '5-2-3', '1-2-5-2'], raf: { cada_s: 30, trabajo_s: 10, combo: '1-2-1-2', txt: 'Rectos a tope' } },
+      { circuito: [['Sprawls', 30], ['Golpes rápidos al frente', 30], ['Escaladores', 30]], rondas: 2, descanso_s: 15 },
+      { mov: 'Respiración y estiramiento', s: 120, calma: 1 }] },
+  { id: 'muaythai', emoji: '🦵', nombre: 'Muay Thai', desc: 'Las 8 armas: puños, codos, rodillas y patadas.',
+    bloques: [
+      { mov: 'Movilidad de cadera y tobillos', s: 120 }, { titulo: 'Sombra con teep', rondas: 1, trabajo_s: 180, descanso_s: 30, combos: ['1', 'TE', '1-2', 'TE-1', 'CH'], suave: 1 },
+      { titulo: 'Puños y patadas', rondas: 3, trabajo_s: 180, descanso_s: 60, combos: ['1-2-PD', '1-PD', '2-LD', 'TE-1-2', '3-2-PD', '1-2-3-LD'] },
+      { titulo: 'Rodillas y codos', rondas: 2, trabajo_s: 120, descanso_s: 45, combos: ['RD', 'RD-RI', 'CD', '1-2-CD', 'CI-CD', '1-2-RD'], raf: { cada_s: 30, trabajo_s: 10, combo: 'RD-RI-RD-RI', txt: 'Rodillas rápidas' } },
+      { titulo: 'Defensa y contra', rondas: 2, trabajo_s: 120, descanso_s: 45, combos: ['CH-2', 'CH-PD', 'B-PD', 'TE-1-2', 'CH-1-2'] },
+      { mov: 'Estiramiento de cadera y piernas', s: 120, calma: 1 }], nota: 'Patea con la espinilla y empieza suave. Patadas y rodillas al saco solo si está bien anclado.' },
+  { id: 'defensa', emoji: '🛡️', nombre: 'Defensa y contraataque', desc: 'Bloquea, esquiva, sal en ángulo y responde.',
+    bloques: [
+      { mov: 'Movilidad y desplazamientos sueltos', s: 120 }, { titulo: 'Esquivas en sombra', rondas: 1, trabajo_s: 120, descanso_s: 30, combos: ['S', 'R', 'S-S', 'R-R', 'B'], suave: 1 },
+      { titulo: 'Bloquea y responde', rondas: 2, trabajo_s: 150, descanso_s: 45, combos: ['B-2', 'PA-2', 'B-3-2', 'PA-1-2', 'B-1-2-SA'] },
+      { titulo: 'Esquiva y castiga', rondas: 2, trabajo_s: 150, descanso_s: 45, combos: ['S-2', 'R-3-2', 'S-2-3', '1-2-R-2', 'S-S-2-3'] },
+      { titulo: 'Combina y sal', rondas: 2, trabajo_s: 150, descanso_s: 45, combos: ['1-2-P', '1-2-3-SA', '2-3-P', '1-P-1-2', 'S-2-P'] },
+      { mov: 'Respiración y estiramiento', s: 120, calma: 1 }] },
+  { id: 'sombra', emoji: '🌧️', nombre: 'Sombra total', desc: 'Sin saco ni barra: perfecta para días de lluvia.', sombra: 1,
+    bloques: [
+      { mov: 'Movilidad de hombros, cuello y cadera', s: 120 }, { titulo: 'Pies y jab', rondas: 2, trabajo_s: 120, descanso_s: 30, combos: ['1', '1-SA', 'P', '1-1-P', '1-2-SA'] },
+      { titulo: 'Combinaciones', rondas: 3, trabajo_s: 180, descanso_s: 45, combos: ['1-2-3', '1-2-S-2', '3-2-3', '1-6-3-2', 'S-2-3', '1-2-PD'], raf: { cada_s: 45, trabajo_s: 15, combo: '1-2-1-2', txt: 'Ráfaga en sombra' } },
+      { titulo: 'Defensa', rondas: 2, trabajo_s: 120, descanso_s: 30, combos: ['B-2', 'PA-2', 'R-3-2', 'CH-2', 'S-2-P'] },
+      { circuito: [['Sprawls', 20], ['Sombra a tope', 40]], rondas: 3, descanso_s: 20 },
+      { mov: 'Respiración y estiramiento', s: 120, calma: 1 }] },
+  { id: 'calle', emoji: '🥷', nombre: 'Defensa personal', desc: 'Valla, golpes cortos, escapes y sprints. Corto e intenso.',
+    bloques: [
+      { mov: 'Movilidad general y saltos suaves', s: 120 }, { titulo: 'Valla y distancia', rondas: 2, trabajo_s: 90, descanso_s: 30, combos: ['VA', 'VA-PL', 'VA-SA', 'VA-1-2-SA'] },
+      { titulo: 'Golpes cortos', rondas: 3, trabajo_s: 90, descanso_s: 30, combos: ['PL', 'PL-CD', 'PL-RD', 'PL-PL-RD-SA', 'VA-PL-CD-SA'], raf: { cada_s: 30, trabajo_s: 10, combo: 'PL-PL-PL', txt: 'Palmas rápidas' } },
+      { titulo: 'Escapar', rondas: 2, trabajo_s: 90, descanso_s: 30, combos: ['SA', 'B-PL-SA', 'VA-PL-SA', 'PA-2-SA'] },
+      { circuito: [['Sprint de escape en el sitio', 20], ['Sprawls', 20]], rondas: 3, descanso_s: 20 },
+      { mov: 'Respiración: baja las pulsaciones', s: 90, calma: 1 }], nota: DOJO_NOTA }
+];
+
+const dojoHechas = id => S.extras.filter(x => x.tipo === 'dojo' && x.leccionId === id).length;
+function dojoSiguiente() { return DOJO.find(l => !dojoHechas(l.id)) || null; }
+const modoDojo = () => (UI.dojoModo || (UI.lluvia ? 'sombra' : 'saco'));
+const figDojo = (c, modo) => (modo === 'sombra' ? 'sombra:' : 'combo:') + c;
+// convierte una lección o rutina en segmentos de temporizador
+function segsDojo(def, modo, esLeccion) {
+  const segs = [{ tipo: 'prep', dur: S.ajustes.preparacion, etq: 'PREPÁRATE', info: def.nombre, met: 'reposo', fig: figDojo('1-2', modo) }];
+  const bloques = esLeccion ? [
+    ...((def.drill.mov || []).map(([n, s2]) => ({ mov: n, s: s2 }))),
+    { titulo: 'Repaso lento', rondas: 1, trabajo_s: 60, descanso_s: 20, combos: def.drill.combos.slice(0, 3), suave: 1, lento: 1 },
+    { titulo: def.nombre, rondas: def.drill.rondas, trabajo_s: def.drill.trabajo_s, descanso_s: def.drill.descanso_s, combos: def.drill.combos, cues: def.drill.cues },
+    ...(def.drill.sprint ? [{ circuito: [['Sprint de escape en el sitio', 15]], rondas: def.drill.sprint, descanso_s: 20 }] : [])
+  ] : def.bloques;
+  bloques.forEach((b, bi) => {
+    if (b.mov) segs.push({ tipo: 'work', dojo: 1, dur: b.s, etq: b.calma ? 'VUELTA A LA CALMA' : 'CALENTAMIENTO', combo: b.mov, ej: b.mov, met: b.calma ? 'ligera' : 'moderada', fig: figDojo('B', 'sombra') });
+    else if (b.circuito) {
+      for (let r = 1; r <= b.rondas; r++) b.circuito.forEach(([n, s2], i) => {
+        segs.push({ tipo: 'work', dojo: 1, dur: s2, ronda: r, total: b.rondas, etq: 'CONDICIÓN', combo: n, ej: n, met: 'circuito', fig: Fig.clave(null, n) || 'rodillas_altas' });
+        if (b.descanso_s && !(r === b.rondas && i === b.circuito.length - 1)) segs.push({ tipo: 'rest', dur: b.descanso_s, etq: 'DESCANSO', info: 'Siguiente: ' + b.circuito[(i + 1) % b.circuito.length][0], met: 'reposo' });
+      });
+    } else {
+      for (let r = 1; r <= b.rondas; r++) {
+        segs.push({ tipo: 'work', dojo: 1, asalto: 1, dur: b.trabajo_s, ronda: r, total: b.rondas, etq: (b.titulo || 'ASALTO').toUpperCase(), info: 'Asalto ' + r + ' de ' + b.rondas, combos: b.combos, cues: b.cues || [], raf: b.raf || null, lento: !!b.lento || esLeccion,
+          met: b.suave || esLeccion ? 'sacoSuave' : modo === 'sombra' ? 'sacoSuave' : 'sacoMedio', fig: figDojo(b.combos[0], modo) });
+        const ultimo = r === b.rondas && bi === bloques.length - 1;
+        if (!ultimo && b.descanso_s) segs.push({ tipo: 'rest', dur: b.descanso_s, etq: 'DESCANSO', info: r < b.rondas ? 'Siguiente: asalto ' + (r + 1) : 'Siguiente bloque', met: 'reposo' });
+      }
+    }
+  });
+  return segs;
+}
+function estDojo(def, modo, esLeccion) {
+  const kg = pesoPara(); let seg = 0, kc = 0;
+  for (const s2 of segsDojo(def, modo, esLeccion)) { if (s2.tipo === 'prep') continue; seg += s2.dur; kc += (MET[s2.met] || MET.moderada) * (kg || 0) * s2.dur / 3600; }
+  return { seg, kcal: kg ? Math.round(kc) : 0 };
+}
+function timerDojo(def, modo, esLeccion) {
+  const A = S.ajustes, segs = segsDojo(def, modo, esLeccion), kg = pesoPara(), [rmin, rmax] = RITMOS[A.voz.ritmo] || RITMOS.normal;
+  let kcal = 0, total = 0, asaltos = 0, prox = 3, ult = null, cueEn = null, enR = false;
+  const llamados = {};
+  Timer.abrir({
+    titulo: (def.emoji || '🥋') + ' ' + def.nombre + (modo === 'sombra' ? ' · sombra' : ''), segs, finTxt: '¡Buen trabajo!',
+    hooks: {
+      seg: (s2, sq) => {
+        if (s2.tipo === 'work') { prox = rnd(3, 4); ult = null; cueEn = null; enR = false; }
+        if (sq.atrasado) return;
+        if (s2.tipo === 'prep') { Voz.decir(def.nombre + '. ' + (modo === 'sombra' ? 'En sombra.' : 'En el saco.'), { prio: 2, fijo: true }); return; }
+        if (s2.tipo === 'rest') { Sonido.campana(3); vibrar([300, 150, 300]); Coach.decir('descanso'); return; }
+        Sonido.campana(1); vibrar(400);
+        if (s2.asalto) setTimeout(() => Voz.decir((s2.total > 1 ? 'Asalto ' + s2.ronda + '. ' : '') + s2.etq.toLowerCase(), { prio: 2 }), 700);
+        else Voz.decir(s2.ej, { prio: 2, fijo: true });
+      },
+      sec: (s2, r, sq) => {
+        if (sq.atrasado) return;
+        if (s2.asalto && r === A.avisoFinal && s2.dur > A.avisoFinal + 5) { Sonido.clack(); vibrar([60, 60, 60]); Coach.decir('s10'); prox = Math.max(prox, sq.el() + 2.5); }
+        if (s2.tipo !== 'work' && r <= 3 && r > 0) Sonido.pip(r === 1);
+      },
+      tick: (s2, el, rem) => {
+        if (!s2.asalto) return;
+        if (s2.raf) {
+          const ahora = (el % s2.raf.cada_s) >= (s2.raf.cada_s - s2.raf.trabajo_s) && rem > 0.5;
+          if (ahora && !enR) { Sonido.rafaga(); vibrar([100, 50, 100]); Coach.decir('rafaga'); $('#timer').dataset.e = 'rafaga'; Timer.combo('RÁFAGA', s2.raf.txt); Fig.poner($('#tmFig'), figDojo(s2.raf.combo, modo)); }
+          if (!ahora && enR) { $('#timer').dataset.e = rem <= A.avisoFinal ? 'warn' : 'work'; Timer.combo('', ''); if (rem > 3) Coach.decir('finRafaga'); prox = el + rnd(2, 3); }
+          enR = ahora; if (enR) return;
+        }
+        if (cueEn != null && el >= cueEn && rem > 4) { Voz.decir(uno(s2.cues.length ? s2.cues : PERSONAS.original.lineas.animo), { prio: 1 }); cueEn = null; prox = Math.max(prox, el + 1.8); return; }
+        if (el >= prox && rem > 3) {
+          let c; do { c = s2.combos[Math.floor(Math.random() * s2.combos.length)]; } while (s2.combos.length > 1 && c === ult);
+          ult = c; Sonido.tick(); Timer.combo(c, comboNombre(c)); Fig.poner($('#tmFig'), figDojo(c, modo));
+          const cm = $('#tmCombo'); cm.classList.remove('flash'); void cm.offsetWidth; cm.classList.add('flash');
+          llamados[c] = (llamados[c] || 0) + 1;
+          Voz.decir(comboVoz(c), { prio: 1, rate: (A.voz.velocidad || 1.1) * (s2.lento ? 1 : 1.12) });
+          prox = el + rnd(rmin, rmax) * (s2.lento ? 1.35 : 1) + Math.min(2, partesCombo(c).length * 0.3);
+          if (A.voz.estilo !== 'combos' && Math.random() < 0.3) cueEn = el + Math.min(rnd(2, 2.8), (prox - el) * 0.6);
+        }
+      },
+      finSeg: (s2, el) => {
+        if (s2.tipo === 'prep') return;
+        const e = Math.max(0, Math.min(el, s2.dur ?? el)); total += e;
+        if (kg) kcal += (MET[s2.met] || MET.moderada) * kg * e / 3600;
+        if (s2.asalto && e >= s2.dur * 0.6) asaltos++;
+      },
+      fin: (completo) => {
+        Sonido.campana(3); vibrar([400, 150, 400]); if (completo) Coach.decir('fin');
+        const X = XPR(), nAs = segs.filter(x => x.asalto).length;
+        const xp = esLeccion ? (total >= 120 ? 40 + Math.round(Math.min(20, total / 60) * 2) : 0) : (asaltos >= nAs * 0.8 ? (X.mision || 100) : 0) + asaltos * (X.asalto || 10);
+        if (total >= 60) {
+          const x = { id: uid('d'), tipo: esLeccion ? 'dojo' : 'combate', leccionId: esLeccion ? def.id : null, rutinaId: esLeccion ? null : def.id, nombre: def.nombre, emoji: def.emoji, modo,
+            fecha: isoLocal(), ts: Date.now(), segundos: Math.round(total), asaltos, kcal: kg ? Math.round(kcal) : 0, xp, completo: !!completo, combos: Object.keys(llamados) };
+          S.extras.push(x); guardar();
+          Timer.cfg.finTxt = (x.kcal ? '🔥 ≈ ' + x.kcal + ' kcal · ' : '') + '+' + xp + ' XP · ' + fmt(total) + (esLeccion && completo ? ' · ✓ lección practicada' : '');
+          setTimeout(() => revisarRetos(), 400);
+        } else Timer.cfg.finTxt = 'Muy corto para guardarlo.';
+      }
+    },
+    alSalir: () => { if (UI.vista === 'hoy' || UI.vista === 'historial') render(); }
+  });
+}
+function tarjetaDojo() {
+  const sig = dojoSiguiente(), hechas = DOJO.filter(l => dojoHechas(l.id)).length;
+  return `<div class="card" id="dojo"><div class="row sb"><h2>🥋 Dojo</h2><span class="chip">${hechas}/${DOJO.length} lecciones</span></div>
+    <p class="mut sm" style="margin:0 0 10px">Aprende a pelear y a defenderte en el saco o en sombra.</p>
+    <h3 style="margin:4px 0 6px">⚔️ Rutinas de combate</h3><p class="mut xs" style="margin:0 0 8px">Para los días en que no quieres hacer fuerza: una sesión completa de 30 a 40 minutos.</p>
+    <div class="extras">${COMBATE.map(r => { const e = estDojo(r, r.sombra ? 'sombra' : modoDojo(), false); return `<button class="xtra" data-act="combate" data-id="${r.id}"><span class="xe">${r.emoji}</span><b>${esc(r.nombre)}</b><small>${Math.round(e.seg / 60)} min${e.kcal ? ' · ≈' + e.kcal + ' kcal' : ''}</small></button>`; }).join('')}</div>
+    <h3 style="margin:14px 0 6px">📚 Lecciones</h3>
+    ${sig ? `<button class="btn ghost full" data-act="leccion" data-id="${sig.id}" style="margin-bottom:8px">Siguiente: ${sig.emoji} ${esc(sig.nombre)}</button>` : '<p class="sm" style="margin:0 0 8px">✓ Practicaste todas las lecciones. Repítelas para pulir la técnica.</p>'}
+    ${DOJO_MODULOS.map(([m, t]) => `<div class="mut xs" style="margin:8px 0 4px;text-transform:uppercase;letter-spacing:.06em">${t}</div><div class="extras">${DOJO.filter(l => l.mod === m).map(l => { const n = dojoHechas(l.id); return `<button class="xtra" data-act="leccion" data-id="${l.id}"><span class="xe">${l.emoji}</span><b>${esc(l.nombre)}</b><small>${n ? '✓ practicada' + (n > 1 ? ' ×' + n : '') : 'Nueva'}</small></button>`; }).join('')}</div>`).join('')}
+  </div>`;
+}
+function selModoDojo(fijoSombra) {
+  const m = fijoSombra ? 'sombra' : modoDojo();
+  return fijoSombra ? '<p class="mut sm" style="margin:8px 0">🌫️ Se hace en sombra: sin saco ni barra.</p>'
+    : `<div class="opts"><button class="${m === 'saco' ? 'on' : ''}" data-act="dojo-modo" data-v="saco">🥊 En el saco</button><button class="${m === 'sombra' ? 'on' : ''}" data-act="dojo-modo" data-v="sombra">🌫️ En sombra</button></div>`;
+}
+function modalLeccion(id) {
+  const l = DOJO.find(x => x.id === id); if (!l) return;
+  UI.dojoSel = { tipo: 'leccion', id }; const m = modoDojo(), e = estDojo(l, m, true), n = dojoHechas(l.id);
+  modal(`<div class="row sb"><h2>${l.emoji} ${esc(l.nombre)}</h2><button class="btn sm ghost" data-act="cerrar-modal">Cerrar</button></div>
+    <p class="sm" style="margin:0 0 8px">${esc(l.obj)}</p>
+    ${Fig.svg(figDojo(l.drill.combos[Math.min(1, l.drill.combos.length - 1)], m), 'ej-fig')}
+    <div class="chips" style="margin:6px 0 8px"><span class="chip">⏱ ${Math.round(e.seg / 60)} min</span>${e.kcal ? `<span class="chip or">🔥 ≈ ${e.kcal} kcal</span>` : ''}<span class="chip">${n ? '✓ ' + n + (n > 1 ? ' veces' : ' vez') : 'Nueva'}</span></div>
+    <h3 style="margin:10px 0 4px">Puntos clave</h3><ul class="sm" style="margin:0;padding-left:18px">${l.puntos.map(p => `<li style="margin:3px 0">${esc(p)}</li>`).join('')}</ul>
+    <h3 style="margin:10px 0 4px">Errores comunes</h3><ul class="sm mut" style="margin:0;padding-left:18px">${l.errores.map(p => `<li style="margin:3px 0">${esc(p)}</li>`).join('')}</ul>
+    <h3 style="margin:10px 0 4px">Práctica</h3><p class="sm" style="margin:0">${(l.drill.mov || []).map(([t]) => esc(t)).join(' · ')}${l.drill.mov ? ' · ' : ''}1 asalto lento + ${l.drill.rondas} asaltos de ${fmt(l.drill.trabajo_s)}. La voz te dicta: <b>${l.drill.combos.map(c => esc(comboNombre(c))).join(' / ')}</b>.</p>
+    ${l.drill.nota ? '<p class="sm" style="margin:8px 0 0;color:#FFC9A6">⚠️ ' + esc(l.drill.nota) + '</p>' : ''}
+    ${l.mod === 'dp' ? '<p class="mut xs" style="margin:8px 0 0">' + esc(DOJO_NOTA) + '</p>' : ''}
+    ${selModoDojo(false)}
+    <button class="btn full" data-act="dojo-empezar">Practicar 🥋</button>`);
+}
+function modalCombate(id) {
+  const r = COMBATE.find(x => x.id === id); if (!r) return;
+  UI.dojoSel = { tipo: 'combate', id }; const m = r.sombra ? 'sombra' : modoDojo(), e = estDojo(r, m, false);
+  const desc = b => b.mov ? '🔸 ' + esc(b.mov) + ' · ' + fmt(b.s) : b.circuito ? '🔸 Condición: ' + b.circuito.map(c => esc(c[0]) + ' ' + c[1] + ' s').join(' + ') + ' × ' + b.rondas : '🔸 <b>' + esc(b.titulo) + '</b>: ' + b.rondas + ' × ' + fmt(b.trabajo_s) + (b.raf ? ' con ráfagas' : '') + '<br><small class="mut">' + b.combos.map(c => esc(comboNombre(c))).join(' / ') + '</small>';
+  modal(`<div class="row sb"><h2>${r.emoji} ${esc(r.nombre)}</h2><button class="btn sm ghost" data-act="cerrar-modal">Cerrar</button></div>
+    <p class="sm" style="margin:0 0 8px">${esc(r.desc)}</p>
+    <div class="chips" style="margin:0 0 8px"><span class="chip">⏱ ${Math.round(e.seg / 60)} min</span>${e.kcal ? `<span class="chip or">🔥 ≈ ${e.kcal} kcal</span>` : ''}<span class="chip">Sustituye a la fuerza</span></div>
+    ${r.bloques.map(b => `<p class="sm" style="margin:6px 0">${desc(b)}</p>`).join('')}
+    ${r.nota ? '<p class="sm" style="margin:8px 0 0;color:#FFC9A6">⚠️ ' + esc(r.nota) + '</p>' : ''}
+    ${selModoDojo(!!r.sombra)}
+    <button class="btn full" data-act="dojo-empezar">Empezar ⚔️</button>`);
+}
+
 /* ---------- Rangos ninja, XP y retos semanales ---------- */
 const RANGOS = () => P().rangos_ninja || [];
 const XPR = () => P().xp || {};
@@ -2871,7 +3140,8 @@ function vHoy() {
     <div class="row sb" style="margin:4px 0 8px;gap:10px"><span class="mut xs">${fijo ? 'Plan fijo' : 'Los ejercicios cambian ' + FRECUENCIAS[S.ajustes.variar.frecuencia] + ' · ✦ variante'}</span>${fijo ? '' : `<button class="btn sm ghost" data-act="variar" data-id="${dia.id}">🎲 Otra variante</button>`}</div>
     <div class="set-line" style="border:0;padding:4px 0 12px"><label><b>🌧️ Modo lluvia</b><div class="mut sm">Sin barra y sombra en lugar de saco</div></label>${sw('data-lluvia', UI.lluvia)}</div>
     <button class="btn full" data-act="empezar" data-id="${dia.id}" ${S.activa ? 'disabled' : ''}>Empezar misión ⚔️</button>
-    ${S.activa ? '<p class="mut xs c" style="margin:8px 0 0">Termina o descarta la sesión en curso primero.</p>' : ''}</div>`;
+    ${S.activa ? '<p class="mut xs c" style="margin:8px 0 0">Termina o descarta la sesión en curso primero.</p>' : ''}
+    <button class="btn ghost full" data-act="ir-dojo" style="margin-top:8px">¿Hoy sin fuerza? 🥋 Rutina de combate</button></div>`;
   h += tarjetaRetos();
   const lun = lunesDe(new Date()); let cnt = 0, dots = '';
   for (let i = 0; i < 7; i++) {
@@ -2884,6 +3154,7 @@ function vHoy() {
     <div class="week">${dots}</div>${(() => { const kc = S.sesiones.filter(s => parseISO(s.fecha) >= lun).reduce((a, s) => a + ((kcalDe(s) || {}).total || 0), 0) + S.extras.filter(x => parseISO(x.fecha) >= lun).reduce((a, x) => a + kcalExtra(x), 0); return kc ? '<p class="sm" style="margin:10px 0 0">🔥 ≈ <b>' + fmtNum(kc) + ' kcal</b> quemadas esta semana</p>' : ''; })()}<p class="mut sm" style="margin:10px 0 0">${rs ? '🔥 Racha: ' + rs + (rs === 1 ? ' semana' : ' semanas') + ' con 4 o más misiones.' : 'Completa 4 misiones esta semana para empezar tu racha.'}</p></div>`;
   h += `<div class="card"><h2>⚡ Rutinas extra</h2><p class="mut sm" style="margin:0 0 10px">Sesiones cortas para hacer aparte, después de una misión o en días de descanso.</p>
     <div class="extras">${(P().rutinas_extra || []).map(x => `<button class="xtra" data-act="extra" data-id="${x.id}"><span class="xe">${x.emoji}</span><b>${esc(x.nombre)}</b><small>${x.duracion_min} min · ${x.fuerza.length} ejercicios</small></button>`).join('')}</div></div>`;
+  h += tarjetaDojo();
   h += tarjetaCardio();
   if (desc) h += `<div class="card"><h2>📋 Semana de marcas</h2><p class="mut sm" style="margin:0 0 10px">Semana de descarga: buen momento para medir tus marcas o presentar tu examen de rango.</p><button class="btn ghost full" data-act="tests">Registrar marcas</button></div>`;
   h += `<div class="card"><div class="row sb"><div><h2>💥 Desahogo rápido</h2><div class="mut sm">Saco libre, sin combos, cuando lo necesites.</div></div><button class="btn sm" data-act="desahogo-rapido">Ir</button></div></div>`;
@@ -3035,6 +3306,7 @@ function vHistorial() {
         <div class="mut sm">${st.hechas}/${st.total} series${s.tipo === 'extra' ? '' : ' · ' + s.saco.asaltosHechos + ' asaltos'}${s.saco.desahogoS ? ' · 💥' : ''} · ${fmtDur(st.dur)}${kcalDe(s) ? ' · 🔥 ' + fmtNum(kcalDe(s).total) + ' kcal' : ''} · +${xpDe(s)} XP</div></div><div>${s.lluvia ? '🌧️' : ''}${s.descarga ? '↓' : ''} ›</div></button>`;
     } else {
       const x = it.x;
+      if (x.tipo === 'dojo' || x.tipo === 'combate') { h += `<div class="hist"><div><div class="d">${fechaCorta(x.fecha)} · ${x.emoji || '🥋'} ${esc(x.nombre)}</div><div class="mut sm">${x.tipo === 'dojo' ? '📚 Lección' : '⚔️ Combate'} · ${x.modo === 'sombra' ? 'sombra' : 'saco'} · ${fmt(x.segundos)}${x.completo ? '' : ' (parcial)'}${x.kcal ? ' · 🔥 ' + x.kcal + ' kcal' : ''} · +${x.xp} XP</div></div><button class="btn sm ghost" data-act="borrar-extra" data-id="${x.id}">🗑</button></div>`; continue; }
       if (x.tipo === 'cardio') { h += `<div class="hist"><div><div class="d">${fechaCorta(x.fecha)} · ${x.emoji || '🫀'} ${esc(x.nombre)}</div><div class="mut sm">🫀 Cardio · ${fmt(x.segundos)}${x.completo ? '' : ' (parcial)'}${x.lluvia ? ' · 🌧️' : ''}${x.kcal ? ' · 🔥 ' + x.kcal + ' kcal' : ''} · +${x.xp} XP</div></div><button class="btn sm ghost" data-act="borrar-extra" data-id="${x.id}">🗑</button></div>`; continue; }
       h += `<div class="hist"><div><div class="d">${fechaCorta(x.fecha)} · 💥 Desahogo</div><div class="mut sm">${fmt(x.segundos)}${x.animoAntes && x.animoDespues ? ' · ' + MOODS[x.animoAntes - 1][0] + ' → ' + MOODS[x.animoDespues - 1][0] : ''}${kcalExtra(x) ? ' · 🔥 ' + kcalExtra(x) + ' kcal' : ''}</div></div>
         <button class="btn sm ghost" data-act="borrar-extra" data-id="${x.id}">🗑</button></div>`;
@@ -3189,19 +3461,13 @@ function vAjustes() {
     <div class="set-line"><label>Cómo dice los golpes</label><select class="inp" style="width:auto" data-aj="voz.modo"><option value="numeros" ${A.voz.modo === 'numeros' ? 'selected' : ''}>Números (uno, dos)</option><option value="nombres" ${A.voz.modo === 'nombres' ? 'selected' : ''}>Nombres (jab, cros)</option></select></div>
     <div class="set-line"><label>Estilo de pelea<div class="mut sm">Genera combos nuevos en cada sesión</div></label><select class="inp" style="width:auto" data-aj="saco.estilo"><option value="auto" ${A.saco.estilo === 'auto' ? 'selected' : ''}>Rotar automáticamente</option>${ESTILO_ORDEN.map(k => `<option value="${k}" ${A.saco.estilo === k ? 'selected' : ''}>${ESTILOS[k].emoji} ${ESTILOS[k].nombre}</option>`).join('')}<option value="bloque" ${A.saco.estilo === 'bloque' ? 'selected' : ''}>📋 Combos fijos del bloque</option></select></div>
     </div>
-  <div class="card"><h3>🗣 Entrenador de voz</h3>
-    <p class="mut sm" style="margin:4px 0 4px">Elige quién te acompaña. Cada uno tiene su forma de hablar y su energía, que sube cuando el asalto se pone duro.</p>
-    <div class="persona">${Object.entries(PERSONAS).map(([k, p]) => `<button class="${(A.voz.persona || 'hermano') === k ? 'on' : ''}" data-act="persona" data-id="${k}"><span class="pe">${p.emoji}</span><b>${esc(p.nombre)}</b><small>${esc(p.desc)}</small></button>`).join('')}</div>
-    <div class="set-line"><label>¿Cómo te llamo?<div class="mut sm">Lo usa en algunas frases</div></label><input class="inp" style="max-width:46%" data-aj="voz.apodo" value="${esc(A.voz.apodo || '')}" placeholder="shinobi" maxlength="20"></div>
-    <div class="set-line"><label>Frases de ánimo</label><select class="inp" style="width:auto" data-aj="voz.animo">${[['poca', 'Pocas'], ['normal', 'Normal'], ['mucha', 'Muchas']].map(([k, t]) => `<option value="${k}" ${A.voz.animo === k ? 'selected' : ''}>${t}</option>`).join('')}</select></div>
+  <div class="card"><h3>🗣 Voz</h3>
     <div class="set-line"><label>Estilo en el saco</label><select class="inp" style="width:auto" data-aj="voz.estilo"><option value="entrenador" ${A.voz.estilo !== 'combos' ? 'selected' : ''}>Combos + entrenador</option><option value="combos" ${A.voz.estilo === 'combos' ? 'selected' : ''}>Solo combos</option></select></div>
-    <div class="set-line"><label>Tambores de energía<div class="mut sm">Taiko al empezar cada asalto y redoble al final</div></label>${sw('data-aj="voz.tambores"', A.voz.tambores !== false)}</div>
-    <div class="set-line"><label>Voz del celular</label><select class="inp" style="width:auto;max-width:52%" data-aj="voz.nombre"><option value="">Automática (Jorge si está; si no, la del sistema)</option>${Voz.voces().map(v => `<option value="${esc(v.name)}" ${A.voz.nombre === v.name ? 'selected' : ''}>${generoVoz(v) === 'm' ? '♂ ' : generoVoz(v) === 'f' ? '♀ ' : ''}${esc(v.name)} · ${esc(v.lang)}</option>`).join('')}</select></div>
-    ${(() => { const vs = Voz.voces(); if (!('speechSynthesis' in window)) return ''; if (vs.length && !vs.some(v => /jorge/i.test(v.name))) return '<p class="mut sm" style="margin:6px 0">Jorge no aparece en este navegador: se usa la voz del sistema. En iPhone, las voces descargadas en Ajustes no están disponibles para apps web (limitación de Apple).</p>'; return ''; })()}
+    <div class="set-line"><label>Voz del celular</label><select class="inp" style="width:auto;max-width:52%" data-aj="voz.nombre"><option value="">Automática (la mejor)</option>${Voz.voces().map(v => `<option value="${esc(v.name)}" ${A.voz.nombre === v.name ? 'selected' : ''}>${esc(v.name)} · ${esc(v.lang)}</option>`).join('')}</select></div>
     <div class="set-line"><label>Ritmo de combos</label><select class="inp" style="width:auto" data-aj="voz.ritmo">${['tranquilo', 'normal', 'intenso'].map(k => `<option value="${k}" ${A.voz.ritmo === k ? 'selected' : ''}>${k[0].toUpperCase() + k.slice(1)}</option>`).join('')}</select></div>
     <div class="set-line"><label>Velocidad de la voz</label><input type="range" min="0.8" max="1.4" step="0.05" data-aj="voz.velocidad" value="${A.voz.velocidad}" style="width:130px;accent-color:var(--or)"></div>
-    <div class="row" style="margin-top:10px;flex-wrap:wrap;gap:8px"><button class="btn sm" data-act="probar-voz">🔊 Escuchar a mi entrenador</button><button class="btn ghost sm" data-act="probar-combo">🥊 Probar combo</button><button class="btn ghost sm" data-act="grabar-voz">🎙 Grabar mis frases${Grab.total() ? ' (' + Grab.total() + ')' : ''}</button></div>
-    <details style="margin-top:10px"><summary class="sm">¿Cómo consigo una voz más gruesa?</summary><p class="mut sm">1) <b>Voz del celular:</b> en iPhone, las apps web solo pueden usar las voces que trae el sistema de fábrica. Las que descargas en Ajustes (Jorge, Juan, Diego, las «mejoradas» o las de Siri) <b>no aparecen aquí</b>, es una limitación de Apple. Elige arriba la mejor marcada con ♂ (Reed o Rocko suelen sonar más graves). La app la pone grave, pero sigue siendo sintética.<br>2) <b>Voz humana (lo que más impone):</b> «🎙 Grabar mis frases» → graba tú o un amigo con el guion, o importa audios de una voz grave generada con IA. El efecto ⚔️ Guerrero la vuelve más grave y con eco.</p></details>
+    <div class="set-line"><label>Tambores al empezar cada asalto</label>${sw('data-aj="voz.tambores"', A.voz.tambores === true)}</div>
+    <div class="row" style="margin-top:10px;flex-wrap:wrap;gap:8px"><button class="btn ghost sm" data-act="probar-voz">🔊 Probar voz</button><button class="btn ghost sm" data-act="grabar-voz">🎙 Grabar mis frases${Grab.total() ? ' (' + Grab.total() + ')' : ''}</button></div>
     <div class="set-line"><label>Aviso antes del final del asalto (s)</label><input class="inp n" type="number" data-aj="avisoFinal" value="${A.avisoFinal}"></div>
     <div class="set-line"><label>Cuenta de preparación (s)</label><input class="inp n" type="number" data-aj="preparacion" value="${A.preparacion}"></div>
     <div class="row" style="margin-top:10px"><button class="btn ghost sm" data-act="probar-campana">🔔 Probar campana</button></div></div>
@@ -3442,7 +3708,7 @@ const ACT = {
   'tm-salir': () => Timer.salir(),
   detalle: d => { UI.vista = 'detalle'; UI.detalle = d.id; window.scrollTo(0, 0); render(); },
   'borrar-sesion': d => confirmar('¿Eliminar esta misión del historial?', () => { S.sesiones = S.sesiones.filter(s => s.id !== d.id); guardar(); UI.vista = 'historial'; render(); }, { ok: 'Eliminar', peligro: true }),
-  'borrar-extra': d => confirmar('¿Eliminar este desahogo?', () => { S.extras = S.extras.filter(x => x.id !== d.id); guardar(); render(); }, { ok: 'Eliminar', peligro: true }),
+  'borrar-extra': d => confirmar('¿Eliminar este registro?', () => { S.extras = S.extras.filter(x => x.id !== d.id); guardar(); render(); }, { ok: 'Eliminar', peligro: true }),
   'borrar-test': d => confirmar('¿Eliminar este test?', () => { S.tests = S.tests.filter(x => x.id !== d.id); guardar(); render(); }, { ok: 'Eliminar', peligro: true }),
   vprog: d => { UI.vprog = d.k; render(); },
   tests: () => modalTests(),
@@ -3478,6 +3744,11 @@ const ACT = {
   variar: d => { nuevaVariante(d.id); toast('🎲 Nueva variante generada'); render(); },
   extra: d => modalExtra(d.id),
   cardio: d => modalCardio(d.id),
+  leccion: d => modalLeccion(d.id),
+  combate: d => modalCombate(d.id),
+  'ir-dojo': () => { const el = $('#dojo'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); },
+  'dojo-modo': d => { UI.dojoModo = d.v; const sel = UI.dojoSel; if (sel) (sel.tipo === 'leccion' ? modalLeccion : modalCombate)(sel.id); },
+  'dojo-empezar': () => { const sel = UI.dojoSel; if (!sel) return; const esL = sel.tipo === 'leccion', def = esL ? DOJO.find(x => x.id === sel.id) : COMBATE.find(x => x.id === sel.id); if (!def) return; cerrarModal(); Sonido.init(); timerDojo(def, !esL && def.sombra ? 'sombra' : modoDojo(), esL); },
   'cardio-elegir': () => modalCardioLista(),
   'cardio-opt': d => { const o = UI.cardioOpts; if (d.k === 'min') o.min = +d.v; else if (d.k === 'impacto') o.impacto = d.v; else o[d.k] = !o[d.k]; UI.cardioGen = generarCardio(); modalCardio('sorpresa'); },
   'cardio-gen': () => { UI.cardioGen = generarCardio(); modalCardio('sorpresa'); },

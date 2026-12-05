@@ -4,7 +4,7 @@
 
 # RXN KAGE
 
-**Tu dojo de bolsillo: calistenia, saco, Muay Thai, cardio y core, sin gimnasio, sin servidores y sin conexión.**
+**Tu dojo de bolsillo: calistenia, saco, Muay Thai, defensa personal, cardio y core, sin gimnasio, sin servidores y sin conexión.**
 
 Una app de entrenamiento que se instala en el celular, guía cada misión paso a paso,
 genera rutinas y combos nuevos y te hace ascender de rango a base de constancia.
@@ -12,7 +12,7 @@ genera rutinas y combos nuevos y te hace ascender de rango a base de constancia.
 ![PWA](https://img.shields.io/badge/PWA-instalable-F26B1D?style=for-the-badge)
 ![Offline](https://img.shields.io/badge/funciona-sin_internet-2A9D8F?style=for-the-badge)
 ![Sin dependencias](https://img.shields.io/badge/dependencias-0-1F2A44?style=for-the-badge)
-![Versión](https://img.shields.io/badge/versión-2.2.0-7C5CF0?style=for-the-badge)
+![Versión](https://img.shields.io/badge/versión-2.3.0-7C5CF0?style=for-the-badge)
 
 **[▶ Abrir la app](https://rxn1n.github.io/RXN---KAGE/)**
 
@@ -97,21 +97,23 @@ Un personaje propio, un ninja con máscara, bandana con placa **影** y vendas, 
 - Temporizador a pantalla completa: **verde** asalto, **ámbar** últimos 10 s, **rojo** descanso.
 - **Guía de golpes** animada, con patadas, rodillas y codos en Muay Thai y kickboxing.
 
-### 🗣️ Un entrenador que motiva de verdad
-Elige quién te acompaña:
+### 🥋 Dojo: aprende a pelear y a defenderte
+**15 lecciones** en el saco o en sombra, cada una con puntos clave, errores comunes, animación y una práctica guiada por voz:
 
-| | Personalidad | Cómo habla |
-|:--:|:--|:--|
-| 🎙️ | **Neutral** | Voz normal del celular, clara y directa. *(predeterminada)* |
-| ⚔️ | **Guerrero** | Voz grave y seca. Pocas palabras, todas pesan. |
-| 🧘 | **Sensei** | Firme y sabio. Calma que exige. |
-| 🔥 | **Hermano de batalla** | Eufórico, te grita como tu mejor compañero de gym. |
-| 😈 | **Rival** | Te provoca y te reta a demostrar lo que vales. |
+| Módulo | Lecciones |
+|:--|:--|
+| 1 · Fundamentos | Guardia y postura · Desplazamientos · Jab y cross · Ganchos y uppercuts |
+| 2 · Defensa | Bloqueos y paradas · Esquivas y rodadas · Salidas en ángulo · Defensa contra patadas |
+| 3 · Contraataque | Defender y responder · Control de la distancia |
+| 4 · Muay Thai | Patada circular · Rodillas y codos |
+| 5 · Defensa personal | La valla y la distancia · Palma, codo y rodilla · Romper el contacto y escapar |
 
-- Más de 200 frases según el momento (inicio, cada asalto, mitad, 30 s, 10 s, ráfaga, descanso, final) que **no se repiten** hasta agotar la lista.
-- Usa la voz **Jorge** si el navegador la ofrece; si no, la voz del sistema. Te llama por **tu apodo**.
-- **Tambores taiko** al empezar cada asalto y un redoble en los últimos 10 s.
-- **🎙 Voz humana**: graba tus frases (o las de un amigo) o **importa un pack de audios** generado con IA. El efecto **⚔️ Guerrero** baja el tono sin cambiar la duración, da cuerpo y añade eco de dojo. Hay un **guion** listo para grabar.
+**⚔️ Rutinas de combate** para los días en que no quieres hacer fuerza: 🥊 Boxeo completo · 🦵 Muay Thai · 🛡️ Defensa y contraataque · 🌧️ Sombra total · 🥷 Defensa personal. Sesiones de 20 a 35 minutos con calentamiento, asaltos dictados por voz, condición física y vuelta a la calma; suman calorías y XP como una misión.
+
+> La mejor defensa personal es evitar el conflicto y escapar. Para agarres, derribos o armas, busca una clase con instructor.
+
+### 🗣️ Voz
+La voz del celular dicta combos, avisos y frases de ánimo, como siempre. Si quieres, puedes **🎙 grabar tus propias frases** (o importar audios) para cada momento.
 
 ### 🫀 Cardio para quemar extra
 Para cuando no puedes salir a correr, o para rematar después de una misión:
@@ -131,7 +133,7 @@ Sesiones cortas para hacer aparte o en días de descanso:
 🖐️ **Fortalecimiento de muñecas** · 💪 **Antebrazos de acero** · 👊 **Puños de acero** · 🦍 **Agarre de gorila** · 🤸 **Trucos calisténicos** · 🔥 **Core de hierro** · 🧘 **Movilidad de hombros**
 
 ### 🏯 Rangos, exámenes y retos
-- Ganas **XP** con cada misión, serie, asalto, récord, desahogo y sesión de cardio.
+- Ganas **XP** con cada misión, serie, asalto, récord, desahogo, lección del Dojo, rutina de combate y sesión de cardio.
 - Asciende por el camino del shinobi: **Estudiante → Genin → Chūnin → Jōnin → Jōnin de élite → Kage**.
 - Cada ascenso exige **XP y un examen** con marcas mínimas (dominadas, flexiones, parada de manos, hollow, colgado, L-sit). Si fallas, **esperas 7 días** para repetirlo.
 - **3 retos semanales** nuevos cada lunes, que se endurecen con tu rango, más un bonus si completas los tres.
