@@ -1,4 +1,4 @@
-[RXN KAGE 3.0 RC1](../README.md) / Pruebas
+[RXN KAGE 3.0 Stable](../README.md) / Pruebas
 
 # Comprobar una instalación
 
@@ -17,7 +17,7 @@ El punto de prueba caduca en 24 horas. **Pendiente** significa que la app no det
 
 ## Apertura sin conexión
 
-- [ ] Abre la web instalada con internet. En **Ajustes** comprueba que pone **RC1** y **Recursos presentes**.
+- [ ] Abre la web instalada con internet. En **Ajustes** comprueba que aparecen **3.0.0**, **Estable** y **Recursos presentes**.
 - [ ] Cierra la app sin una misión abierta. Activa el modo avión y vuelve a entrar desde el icono.
 - [ ] Abre **Entrenar** y **Hoy → Estudio 3D**. Comprueba que aparecen el catálogo y la demostración.
 - [ ] Desactiva el modo avión. Si algo falló, abre la app con conexión y repite la comprobación de recursos.
@@ -31,7 +31,7 @@ El HTML autónomo muestra **Archivo local** y **HTML autónomo**. Para probar la
 | Restaurar | Crea un registro de prueba y exporta el JSON. Impórtalo en otro perfil vacío. | Coinciden la fecha y el registro. |
 | Pausa entre pestañas | Abre la misma app en dos pestañas. Guarda un ajuste de prueba en una y vuelve a la otra. | La vista anterior avisa del cambio antes de sobrescribirlo. |
 | Asalto incompleto | En una misión de prueba, deja finalizar dos asaltos y salta el tercero. No tienes que hacer ejercicio para probar el reloj. | Aparecen 2 de 3 asaltos completos. |
-| Actualización | En una instalación de prueba con RC1, inicia el ensayo mientras otra pestaña activa una compilación nueva. | El reloj sigue abierto. Podrás recargar al terminar. |
+| Actualización | En una instalación de prueba con la versión anterior, inicia el ensayo mientras otra pestaña activa una compilación nueva. | El reloj sigue abierto. Podrás recargar al terminar. |
 | Pantalla compacta | Abre **Entrenar** en vertical y revisa la misión recomendada y sus etiquetas. | Se puede leer el texto sin desplazar toda la página a los lados. |
 | Preferencias | Prueba **Botones grandes**, los controles para la mano izquierda y el perfil **Ahorro**. | Cambia la presentación. Los intervalos conservan su duración. |
 

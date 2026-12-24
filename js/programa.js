@@ -3367,6 +3367,6 @@ const PROGRAMA_DEF = {
     ]
   }
 };
-const APP_VERSION = '3.0.0-rc.1';
+const APP_VERSION = '3.0.0';
 const LS_KEY = 'shinobi.v1';
 

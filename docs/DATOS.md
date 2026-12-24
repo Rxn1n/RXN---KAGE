@@ -1,4 +1,4 @@
-[RXN KAGE 3.0 RC1](../README.md) / Datos y recuperación
+[RXN KAGE 3.0 Stable](../README.md) / Datos y recuperación
 
 # Conserva tu historial
 
@@ -7,11 +7,11 @@ KAGE guarda el progreso en el navegador o en la instalación que utilizas. No ha
 ## Antes de actualizar
 
 1. Termina la misión o guarda el trabajo realizado. Cierra los relojes pendientes y las otras pestañas de KAGE.
-2. En la versión anterior, abre **Ajustes → Tus datos → Exportar JSON**. En RC1 también puedes pulsar **Exportar copia JSON** en la primera tarjeta de Ajustes.
+2. En la versión anterior, abre **Ajustes → Tus datos → Exportar JSON**. En la versión 3.0 también puedes pulsar **Exportar copia JSON** en la primera tarjeta de Ajustes.
 3. Guarda el archivo en una carpeta privada fuera del almacenamiento de la app. Comprueba que puedes localizarlo y que tiene contenido.
 4. Anota la fecha de la última misión y una marca que recuerdes. Te servirán para verificar la actualización.
 5. Abre la nueva versión desde el mismo navegador, perfil y dirección que utilizabas. Si entrenabas desde un icono instalado, vuelve a abrir ese icono.
-6. Comprueba **Ajustes → RXN KAGE 3.0 → RC1** y revisa **Progreso → Historial**. Si ves tu historial correcto, ya terminaste.
+6. Comprueba **Ajustes → RXN KAGE 3.0.0 → Estable** y revisa **Progreso → Historial**. Si ves tu historial correcto, ya terminaste.
 
 La versión 3.0 conserva la clave local `shinobi.v1` de la 2.3. El sitio puede adaptar los registros que encuentra en el mismo almacenamiento. Un cambio de navegador, perfil, dominio, protocolo o puerto puede abrir un historial distinto. El archivo HTML y la app instalada también pueden tener almacenes separados.
 

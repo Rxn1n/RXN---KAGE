@@ -1,6 +1,6 @@
-[RXN KAGE 3.0 RC1](../README.md) / Publicación y desarrollo
+[RXN KAGE 3.0 Stable](../README.md) / Publicación y desarrollo
 
-# Publicar la RC1 en GitHub Pages
+# Publicar la versión 3.0.0 en GitHub Pages
 
 El ZIP incluye el proyecto listo para servir como sitio estático. La versión 2.3 concentraba el código en un HTML. La 3.0 reparte la interfaz, los estilos y la lógica entre varios archivos. **Para actualizar el repositorio debes subir el contenido descomprimido**, conservando la carpeta `js/`.
 
@@ -25,7 +25,7 @@ Para una configuración nueva y sencilla, esta guía utiliza **Deploy from a bra
 1. Abre la carpeta de publicación de la rama elegida y selecciona **Add file → Upload files**.
 2. Arrastra el contenido de la carpeta descomprimida, incluidas las subcarpetas. No arrastres el ZIP cerrado. Comprueba que en la lista aparece `js/arranque.js` y que `index.html` no quedó dentro de una carpeta extra.
 3. Comprueba la lista antes de confirmar. Excluye las copias personales, exportaciones de datos y archivos de audio privados.
-4. Escribe un mensaje como `Actualiza RXN KAGE a 3.0 RC1`. Puedes usar una rama de revisión y combinarla después en la rama de publicación.
+4. Escribe un mensaje como `Actualiza RXN KAGE a 3.0.0`. Puedes usar una rama de revisión y combinarla después en la rama de publicación.
 5. Si la publicación desde rama aún no está configurada, selecciona la rama y carpeta correctas en **Settings → Pages** y pulsa **Save**.
 
 ### Desde una copia local con Git
@@ -34,7 +34,7 @@ Copia el contenido descomprimido sobre la carpeta de la aplicación, respetando 
 
 ```sh
 git status --short
-git add -- index.html estilos.css manifest.webmanifest sw.js apple-touch-icon.png icon-192.png icon-512.png js README.md CHANGELOG.md docs preparar.cjs pruebas.cjs
+git add -- index.html estilos.css manifest.webmanifest sw.js apple-touch-icon.png icon-192.png icon-512.png js README.md CHANGELOG.md RELEASE.md docs preparar.cjs pruebas.cjs
 git diff --cached --stat
 git diff --cached --check
 ```
@@ -44,9 +44,23 @@ Revisa también el contenido con `git diff --cached`. Si la selección es correc
 ## 3. Verifica la publicación
 
 - Espera a que termine el despliegue en **Actions** y comprueba la dirección indicada por **Settings → Pages**. Para el repositorio original se espera [rxn1n.github.io/RXN---KAGE/](https://rxn1n.github.io/RXN---KAGE/).
-- Abre la dirección con conexión. Si hay una misión activa, termina y guarda antes de actualizar. Desde RC1, si otra pestaña activa la versión nueva, puedes continuar y recargar después.
-- Verifica **RXN KAGE 3.0 · RC1** y **Recursos presentes** en Ajustes. Después, comprueba una misión anterior y realiza el [ensayo del dispositivo](./PRUEBAS.md).
+- Abre la dirección con conexión. Si hay una misión activa, termina y guarda antes de actualizar. Si otra pestaña activa la versión nueva, puedes continuar y recargar después.
+- Verifica **RXN KAGE 3.0.0**, **Estable** y **Recursos presentes** en Ajustes. Después, comprueba una misión anterior y realiza el [ensayo del dispositivo](./PRUEBAS.md).
 - Si aparece una versión antigua, revisa la rama y el último despliegue. Cierra las demás pestañas de la aplicación y ábrela otra vez con conexión. Evita borrar el almacenamiento del sitio como primer recurso.
+
+## 4. Preparar la release de GitHub
+
+Usa el commit que ya contiene los archivos de la versión estable. Verifica que la rama publicada muestre la nueva versión antes de anunciarla.
+
+| Campo | Valor sugerido |
+| --- | --- |
+| Etiqueta | `v3.0.0` |
+| Título | RXN KAGE 3.0 Stable |
+| Descripción | Copia el contenido de [RELEASE.md](../RELEASE.md) a partir de los enlaces iniciales. |
+| Archivos opcionales | El HTML autónomo y el ZIP del proyecto completo. |
+| Tipo | Versión estable, con la opción de versión preliminar desmarcada. |
+
+Crear una release y actualizar GitHub Pages son dos tareas distintas. Evita adjuntar exportaciones de tu historial.
 
 ## Mapa de archivos
 
@@ -55,14 +69,14 @@ Revisa también el contenido con `git diff --cached`. Si la selección es correc
 | `index.html` · `estilos.css` | Estructura de la aplicación, orden de los scripts y presentación adaptable. |
 | `manifest.webmanifest` · `apple-touch-icon.png` · `icon-192.png` · `icon-512.png` | Nombre, iconos y parámetros de instalación. |
 | `sw.js` | Instala los recursos locales y atiende las rutas incluidas en la caché. |
-| `js/` | Los 41 módulos de RC1. Para publicar, incluye la carpeta completa. |
+| `js/` | Los 41 módulos de la versión 3.0.0. Para publicar, incluye la carpeta completa. |
 | `js/programa.js` · `js/estado.js` · `js/kage.js` | Versión, programa inicial, lectura, migración y persistencia del estado. |
 | `js/semana.js` · `js/ciclo.js` · `js/coach9.js` | Calendario, objetivos, preparación de misiones y modo inmersivo. |
 | `js/relojes.js` · `js/continuidad.js` · `js/cierre.js` | Intervalos, reanudación y cierre de cardio. |
 | `js/modelo.js` · `js/biomecanica.js` · `js/figuras.js` | Avatar y demostraciones. |
 | `js/edicion.js` · `js/arranque.js` | Estado de la versión y activación de actualizaciones. |
 | `preparar.cjs` · `pruebas.cjs` | Herramientas de desarrollo con Node. El navegador no las necesita para entrenar. |
-| `README.md` · `CHANGELOG.md` · `docs/` | Portada, cambios y guías del repositorio. |
+| `README.md` · `CHANGELOG.md` · `RELEASE.md` · `docs/` | Portada, cambios y guías del repositorio. |
 
 ## Si modificas la aplicación
 

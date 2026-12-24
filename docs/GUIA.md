@@ -1,4 +1,4 @@
-[RXN KAGE 3.0 RC1](../README.md) / Guía de uso
+[RXN KAGE 3.0 Stable](../README.md) / Guía de uso
 
 # De la primera misión al balance semanal
 
