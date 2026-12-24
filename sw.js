@@ -1,48 +1,73 @@
-/* Service worker de RXN KAGE: guarda la app en el celular para que funcione sin internet.
-   Cuando subas una versión nueva, cambia el número de CACHE (ej. rxnkage-1.1.1)
-   y la app mostrará el aviso «Hay una versión nueva». */
-const CACHE = 'rxnkage-2.3.0';
-const ARCHIVOS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
-
-self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(ARCHIVOS)));
-});
-
-self.addEventListener('activate', e => {
-  e.waitUntil(
-    caches.keys()
-      .then(ks => Promise.all(ks.filter(k => (k.startsWith('shinobi-') || k.startsWith('rxnkage-')) && k !== CACHE).map(k => caches.delete(k))))
-      .then(() => self.clients.claim())
-  );
-});
-
-self.addEventListener('message', e => {
-  if (e.data === 'SKIP_WAITING') self.skipWaiting();
-});
-
-/* Primero responde con lo guardado (rápido y sin señal) y, si hay conexión, refresca la copia en segundo plano. */
-self.addEventListener('fetch', e => {
-  const req = e.request;
-  if (req.method !== 'GET') return;
-  const url = new URL(req.url);
-  if (url.origin !== self.location.origin) return;
-
-  e.respondWith(
-    caches.open(CACHE).then(async cache => {
-      const clave = req.mode === 'navigate' ? './index.html' : req;
-      const guardado = await cache.match(clave, { ignoreSearch: true });
-      const red = fetch(req)
-        .then(res => {
-          if (res && res.ok && res.type === 'basic') cache.put(clave, res.clone());
-          return res;
-        })
-        .catch(() => null);
-      if (guardado) {
-        e.waitUntil(red);
-        return guardado;
-      }
-      const res = await red;
-      return res || new Response('Sin conexión', { status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
-    })
-  );
+'use strict';
+const BUILD='103f554eb408';
+const PREFIJO='rxnkage-3-'+encodeURIComponent(self.registration.scope)+':';
+const CACHE=PREFIJO+BUILD, ARCHIVOS=[
+  "./",
+  "./index.html",
+  "./manifest.webmanifest",
+  "./estilos.css",
+  "apple-touch-icon.png",
+  "icon-192.png",
+  "icon-512.png",
+  "js/biomecanica.js",
+  "js/figuras.js",
+  "js/programa.js",
+  "js/estado.js",
+  "js/plan.js",
+  "js/audio.js",
+  "js/combos.js",
+  "js/musica.js",
+  "js/relojes.js",
+  "js/sesiones.js",
+  "js/cardio.js",
+  "js/dojo.js",
+  "js/rangos.js",
+  "js/vistas.js",
+  "js/copias.js",
+  "js/eventos.js",
+  "js/avance.js",
+  "js/modelo.js",
+  "js/kage.js",
+  "js/guiadas.js",
+  "js/movimiento.js",
+  "js/atleta.js",
+  "js/rendimiento.js",
+  "js/semana.js",
+  "js/entrenador.js",
+  "js/continuidad.js",
+  "js/evolucion.js",
+  "js/informes.js",
+  "js/dispositivo.js",
+  "js/dojo3.js",
+  "js/prueba-movil.js",
+  "js/interfaz.js",
+  "js/cierre.js",
+  "js/coach9.js",
+  "js/laboratorio.js",
+  "js/ciclo.js",
+  "js/reflejos.js",
+  "js/movil.js",
+  "js/integridad.js",
+  "js/edicion.js",
+  "js/arranque.js"
+];
+self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ARCHIVOS.map(p=>new Request(p,{cache:'reload'}))))));
+self.addEventListener('activate',e=>e.waitUntil((async()=>{
+  for(const k of await caches.keys()){
+    if(k===CACHE)continue;
+    if(k.startsWith(PREFIJO))await caches.delete(k);
+    else if(/^rxnkage-3-[a-f0-9]{12}$/.test(k)){
+      const anterior=await caches.open(k);
+      if(await anterior.match(self.registration.scope))await caches.delete(k)
+    }
+  }
+  await self.clients.claim()
+})()));
+self.addEventListener('message',e=>{if(e.data==='SKIP_WAITING')e.waitUntil(self.skipWaiting())});
+self.addEventListener('fetch',e=>{
+  const u=new URL(e.request.url);
+  if(e.request.method!=='GET'||!u.href.startsWith(self.registration.scope))return;
+  const asset=ARCHIVOS.find(f=>new URL(f,self.registration.scope).pathname===u.pathname);
+  if(!asset)return;
+  e.respondWith(caches.open(CACHE).then(async c=>(await c.match(asset))||fetch(e.request)))
 });
