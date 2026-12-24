@@ -2,9 +2,18 @@
 
 # Cambios de RXN KAGE
 
+## 3.0.0 · Stable
+
+- La app muestra la versión 3.0.0 en Ajustes. La tarjeta toma el número del mismo valor que las exportaciones JSON.
+- Se renueva la caché de la aplicación manteniendo la clave local `shinobi.v1`, el formato de las copias y el plan de entrenamiento.
+- La documentación incluye los pasos para actualizar, comprobar la instalación y preparar la publicación.
+- La suite comprueba que el título, el número de versión, la etiqueta estable y la clave de almacenamiento coincidan en las dos distribuciones.
+
+[Notas de la versión](./RELEASE.md) · [Pruebas de instalación](./docs/PRUEBAS.md)
+
 ## 3.0.0-rc.1 · Primera candidata
 
-**Estado** — pendiente de validación en teléfonos físicos. Consulta la [lista de pruebas](./docs/PRUEBAS.md) antes de etiquetar una versión estable.
+Esta candidata introdujo las comprobaciones de actualización y uso móvil que se mantienen en la versión estable.
 
 ### Cambios visibles
 
@@ -17,7 +26,7 @@
 - Caché identificada por ruta y compilación. El diagnóstico comprueba que estén presentes los recursos de la versión abierta.
 - `preparar.cjs` genera la lista de recursos, el identificador de compilación y, opcionalmente, el HTML autónomo.
 - La suite comprueba nueve escenarios de instalación y actualización, además del funcionamiento modular y portátil.
-- Documentación reorganizada en [uso](./docs/GUIA.md), [datos](./docs/DATOS.md), [publicación](./docs/PUBLICACION.md) y [pruebas](./docs/PRUEBAS.md). Esta revisión de las guías conserva el código de RC1.
+- Documentación reorganizada en [uso](./docs/GUIA.md), [datos](./docs/DATOS.md), [publicación](./docs/PUBLICACION.md) y [pruebas](./docs/PRUEBAS.md).
 
 ## Recorrido de la serie 3.0
 

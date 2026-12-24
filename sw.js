@@ -1,5 +1,5 @@
 'use strict';
-const BUILD='103f554eb408';
+const BUILD='80be2c939e99';
 const PREFIJO='rxnkage-3-'+encodeURIComponent(self.registration.scope)+':';
 const CACHE=PREFIJO+BUILD, ARCHIVOS=[
   "./",

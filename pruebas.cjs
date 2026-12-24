@@ -778,7 +778,10 @@ for(const escenario of ['propia','externa','arranque','activa','antes','cuota','
  if(isFile){for(const [,s] of read(process.argv[2]).matchAll(/<script>([\s\S]*?)<\/script>/g))rc(s)}
  else for(const [,f] of read('index.html').matchAll(/<script src="(.*?)"/g))rc(read(f));
  if(isFile)assert.ok(!eventos.controllerchange);
- assert.equal(rc('APP_VERSION'),'3.0.0-rc.1');
+ assert.equal(rc('APP_VERSION'),'3.0.0');
+ assert.equal(rc('LS_KEY'),'shinobi.v1');
+ assert.match(rc('vAjustes()'),/<span>3\.0\.0<\/span><\/h3><b>Estable<\/b>/);
+ assert.ok(read(process.argv[2]||'index.html').includes('<title>RXN KAGE · 3.0 Stable</title>'));
  assert.equal(rc('KAGE_BUILD'),read('sw.js').match(/const BUILD='([a-f0-9]+)'/)[1]);
  assert.ok(rc('vAjustes()').includes('rc-panel'));
  if(escenario==='arranque'){eventos.controllerchange?.();assert.equal(recargas,0);assert.equal(rc('Edicion.aviso()'),'');continue}
@@ -801,7 +804,7 @@ for(const escenario of ['propia','externa','arranque','activa','antes','cuota','
     assert.equal(rc('JSON.parse(localStorage.getItem(LS_KEY)).ajustes.apodo'),'prueba');
  }
 }
-console.log('RC1 · 9 escenarios de instalación, conflicto, actualización y sesión en curso verificados');
+console.log('3.0.0 · 9 escenarios de instalación, conflicto, actualización y sesión en curso verificados');
 
 fallo=true;assert.equal(run('PruebaMovil.escritura()'),false);fallo=false;
 (async()=>{

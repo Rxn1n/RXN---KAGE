@@ -2,7 +2,7 @@
   <img src="./icon-512.png" alt="Emblema de RXN KAGE" width="104">
 
   <h1>RXN KAGE</h1>
-  <p><strong>3.0 RC1 · Tu dojo de bolsillo</strong></p>
+  <p><strong>3.0 Stable · Tu dojo de bolsillo</strong></p>
   <p>Organiza tu semana, sigue cada bloque con el reloj y compara tus entrenamientos.</p>
   <p><a href="https://rxn1n.github.io/RXN---KAGE/"><strong>Abrir la app</strong></a> · <a href="./docs/GUIA.md">Guía de uso</a> · <a href="./docs/DATOS.md">Copias y recuperación</a> · <a href="./CHANGELOG.md">Novedades</a></p>
 </div>
@@ -16,7 +16,7 @@ RXN KAGE es una aplicación web instalable para entrenar en casa. En los días d
 Puedes guardar una misión parcial, consultar el historial y retomar un reloj pendiente. El progreso se guarda en el dispositivo, sin cuenta ni sincronización en la nube.
 
 > [!IMPORTANT]
-> **RC1 es una versión candidata.** El enlace abre la versión publicada en GitHub Pages. Comprueba en **Ajustes** que la tarjeta superior diga **RXN KAGE 3.0 · RC1**. Si vienes de la 2.3 o de una beta, [guarda una copia antes de actualizar](./docs/DATOS.md#antes-de-actualizar).
+> **Antes de actualizar**, [exporta tu historial](./docs/DATOS.md#antes-de-actualizar). Abre la web desde el mismo navegador o icono y comprueba en **Ajustes** que la tarjeta superior muestre **RXN KAGE 3.0.0** y **Estable**.
 
 ## Instalar en el teléfono
 
@@ -82,8 +82,8 @@ Abre [http://127.0.0.1:8000/](http://127.0.0.1:8000/) en esa computadora. Detén
 | Configurar el equipo, entender el ciclo y seguir una sesión | [Guía de entrenamiento y controles](./docs/GUIA.md) |
 | Migrar desde 2.3, restaurar una copia o resolver un error | [Datos y recuperación](./docs/DATOS.md) |
 | Actualizar el repositorio, configurar Pages o generar el HTML | [Publicación y desarrollo](./docs/PUBLICACION.md) |
-| Comprobar la instalación, los relojes y el modo sin conexión | [Pruebas de la RC1](./docs/PRUEBAS.md) |
-| Consultar qué cambió desde la versión anterior | [Historial de cambios](./CHANGELOG.md) |
+| Comprobar la instalación, los relojes y el modo sin conexión | [Pruebas de la versión estable](./docs/PRUEBAS.md) |
+| Consultar qué cambió desde la versión anterior | [Notas de la versión 3.0.0](./RELEASE.md) · [Historial de cambios](./CHANGELOG.md) |
 
 El proyecto usa HTML, CSS y JavaScript. El ZIP ya viene preparado para publicarse. Conserva **toda la carpeta `js/`** junto a `index.html`, la hoja de estilos, el manifiesto, el servicio de caché y los iconos.
 

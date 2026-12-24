@@ -568,7 +568,7 @@ main:before{content:"RXN KAGE    /    Informe mensual";font-weight:800;font-size
 @media(prefers-reduced-motion:reduce){#timer[data-e="rafaga"],#timer .flash{animation:none!important}}
 .ahorro #timer[data-e="rafaga"],.ahorro #timer .flash{animation:none!important}
 
-/* Beta 5 · Hoy */
+/* Hoy */
 :root{--or:#ff7949;--or2:#ffa077;--mut:#b2b8c2;--line:#30343b;--card:#16191e;--card2:#20242c}
 body[data-pagina=hoy] main#app{display:block;max-width:648px}
 header{border-bottom:1px solid #ffffff0b}
@@ -896,7 +896,7 @@ body:has(#r9){overflow:hidden}body:has(#r9) #nav,body:has(#r9) header,body:has(#
 
 
 
-/* Beta 12. Contraste y controles de sesión. */
+/* Contraste y controles de sesión. */
 :root{--bg:#090d13;--card:#131a24;--card2:#1c2634;--line:#2c3849;--mut:#b1bdce;--tx:#f5f8fc;--or:#ff7945;--or2:#ffab80;--te:#7be3c5}
 body:not(.oled){background:radial-gradient(ellipse at 68% 0,#202d424f,transparent 55vh),var(--bg)}
 .khero,.vhoy,.card:not(.hl){border-color:var(--line)}
@@ -1083,7 +1083,7 @@ body.zurda14 #timer:not(.dmini) .tm-ctl .hecho{order:-2}
 @media(prefers-reduced-motion:reduce){.dambiente,.dmedalla canvas{display:none}#timer .tm-bar i,.r9-progreso *{transition:none!important}}
 
 
-/* RC1. Estado de la aplicación y avisos de guardado */
+/* Estado de la aplicación y avisos de guardado */
 .rc-panel{background:linear-gradient(115deg,#162331,var(--card) 70%);border-color:#35485e}
 .rc-cab,.rc-info{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 .rc-cab h3{font-size:19px;letter-spacing:.025em;margin:0}
